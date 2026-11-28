@@ -1,0 +1,33 @@
+Copyright (c) 2026 jloperations. Todos los derechos reservados.
+
+LICENCIA DE USO PERSONAL DE K8SLAB (EDICIÓN GRATUITA)
+
+1. Permiso. Se permite a cualquier persona física descargar, instalar, ejecutar
+   y modificar este software y sus materiales (en adelante, "el Software"),
+   gratuitamente y solo para su propio aprendizaje personal.
+
+2. Prohibiciones. Sin autorización previa y por escrito del titular no se permite:
+   a) vender, alquilar, sublicenciar o cobrar por el acceso al Software;
+   b) redistribuirlo o publicarlo, entero o en parte, modificado o no;
+   c) usarlo en formación, cursos, bootcamps, consultoría o dentro de una
+      empresa u organización;
+   d) incorporar sus retos, soluciones o código a otro producto o servicio;
+   e) quitar o alterar este aviso de derechos de autor.
+
+3. GitHub. Si el repositorio es público, nada de lo anterior limita los derechos
+   que las condiciones de servicio de GitHub conceden a sus usuarios para ver el
+   repositorio y hacer fork dentro de GitHub.
+
+4. Terceros. Las herramientas e imágenes que el Software descarga o instala se
+   rigen por sus propias licencias. Este proyecto no está afiliado ni avalado
+   por los titulares de esas herramientas ni por las certificaciones citadas.
+
+5. Sin garantía. El Software se ofrece "tal cual", sin garantías de ningún tipo.
+   Modifica la configuración del equipo y de kubectl, y crea y borra recursos:
+   se usa bajo la responsabilidad de quien lo ejecuta. En la máxima medida que
+   permita la ley, el titular no responde de daños derivados de su uso.
+
+6. Terminación. El permiso se extingue automáticamente si se incumplen estas
+   condiciones; en ese caso hay que dejar de usar el Software y borrar las copias.
+
+Para otros usos, contactar con el titular a través de GitHub: github.com/jloperations
