@@ -1,0 +1,2 @@
+- [Depurar pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
+- [Imágenes](https://kubernetes.io/docs/concepts/containers/images/)

@@ -1,0 +1,12 @@
+id: "01-07"
+title: "Etiquetar solo lo que toca"
+level: 1
+type: task
+difficulty: medium
+xp: 30
+certs: [CKA, CKAD]
+topics: [labels, selectors]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0107]
+timeout: 1200

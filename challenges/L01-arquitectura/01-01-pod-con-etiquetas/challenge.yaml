@@ -1,0 +1,12 @@
+id: "01-01"
+title: Primer pod con etiquetas
+level: 1
+type: task
+difficulty: easy
+xp: 20
+certs: [CKA, CKAD]
+topics: [namespaces, labels, pods]
+estimated_minutes: 5
+prerequisites: []
+namespaces: [shop]
+timeout: 600

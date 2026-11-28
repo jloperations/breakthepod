@@ -1,0 +1,2 @@
+- [DNS para Services y Pods](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+- [Depurar DNS](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)

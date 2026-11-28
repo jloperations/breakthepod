@@ -1,0 +1,12 @@
+id: "00-08"
+title: "Precargar una imagen en un nodo"
+level: 0
+type: task
+difficulty: medium
+xp: 35
+certs: [CKA]
+topics: [containerd, crictl, cri]
+estimated_minutes: 10
+prerequisites: []
+namespaces: []
+timeout: 1200

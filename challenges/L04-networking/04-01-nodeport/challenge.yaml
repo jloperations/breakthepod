@@ -1,0 +1,12 @@
+id: "04-01"
+title: "Exponer fuera del clúster"
+level: 4
+type: task
+difficulty: easy
+xp: 25
+certs: [CKA, CKAD]
+topics: [services, nodeport]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0401]
+timeout: 960

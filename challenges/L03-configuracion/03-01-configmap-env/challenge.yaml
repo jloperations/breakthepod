@@ -1,0 +1,12 @@
+id: "03-01"
+title: "Configuración por variables"
+level: 3
+type: task
+difficulty: easy
+xp: 25
+certs: [CKA, CKAD]
+topics: [configmaps, env]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0301]
+timeout: 960

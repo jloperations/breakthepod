@@ -1,0 +1,12 @@
+id: "04-04"
+title: "El pod que no resuelve nombres"
+level: 4
+type: troubleshooting
+difficulty: medium
+xp: 40
+certs: [CKA, CKAD]
+topics: [dns, coredns, troubleshooting]
+estimated_minutes: 12
+prerequisites: []
+namespaces: [c0404]
+timeout: 1440

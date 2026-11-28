@@ -1,0 +1,2 @@
+- [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
+- [Secrets como ficheros](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/)

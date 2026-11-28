@@ -1,0 +1,12 @@
+id: "02-04"
+title: "Un agente en cada nodo"
+level: 2
+type: task
+difficulty: medium
+xp: 35
+certs: [CKA]
+topics: [daemonsets, tolerations]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0204]
+timeout: 1200

@@ -1,0 +1,12 @@
+id: "04-07"
+title: "Reparto de tráfico con Gateway API"
+level: 4
+type: task
+difficulty: hard
+xp: 70
+certs: [CKA, CKAD]
+topics: [gateway-api, httproute, traffic-splitting]
+estimated_minutes: 20
+prerequisites: []
+namespaces: [c0407]
+timeout: 2400

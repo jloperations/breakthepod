@@ -1,0 +1,12 @@
+id: "00-03"
+title: "Tags mutables, digests inmutables"
+level: 0
+type: task
+difficulty: medium
+xp: 30
+certs: [CKS, CKAD]
+topics: [registry, digest]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0003]
+timeout: 1200

@@ -1,0 +1,12 @@
+id: "02-02"
+title: "Despliegue roto: vuelve atrás"
+level: 2
+type: troubleshooting
+difficulty: easy
+xp: 30
+certs: [CKA, CKAD]
+topics: [deployments, rollout]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0202]
+timeout: 960

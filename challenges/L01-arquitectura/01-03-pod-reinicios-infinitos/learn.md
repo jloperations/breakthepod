@@ -1,0 +1,2 @@
+- [Ciclo de vida del Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+- [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)

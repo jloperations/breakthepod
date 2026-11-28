@@ -1,0 +1,12 @@
+id: "03-04"
+title: "Clave privada solo lectura"
+level: 3
+type: task
+difficulty: medium
+xp: 35
+certs: [CKA, CKAD, CKS]
+topics: [secrets, volumes, permissions]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0304]
+timeout: 1200

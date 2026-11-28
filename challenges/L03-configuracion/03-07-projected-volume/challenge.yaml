@@ -1,0 +1,12 @@
+id: "03-07"
+title: "Un solo directorio, dos fuentes"
+level: 3
+type: task
+difficulty: medium
+xp: 35
+certs: [CKAD]
+topics: [projected, configmaps, secrets]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0307]
+timeout: 1200

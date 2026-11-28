@@ -1,0 +1,10 @@
+set -e
+K="kubectl --context $KUBECONFIG_CONTEXT"
+cat > $WORK/Dockerfile <<'EOF'
+FROM alpine:3.21
+COPY hello.sh /hello.sh
+USER 10001
+CMD ["sh","/hello.sh"]
+EOF
+docker build -q -t localhost:5001/lab/hello:1 $WORK
+docker push -q localhost:5001/lab/hello:1

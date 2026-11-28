@@ -1,0 +1,12 @@
+id: "03-08"
+title: "Secretos que sí se pueden subir a git"
+level: 3
+type: task
+difficulty: hard
+xp: 60
+certs: [CKS]
+topics: [sealed-secrets, gitops, secrets]
+estimated_minutes: 20
+prerequisites: []
+namespaces: [c0308]
+timeout: 2400

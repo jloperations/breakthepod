@@ -1,0 +1,12 @@
+id: "03-06"
+title: "El pod que sabe quién es"
+level: 3
+type: task
+difficulty: medium
+xp: 30
+certs: [CKAD]
+topics: [downward-api]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0306]
+timeout: 960

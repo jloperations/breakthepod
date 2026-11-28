@@ -1,0 +1,2 @@
+- [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Docker docs](https://docs.docker.com/)

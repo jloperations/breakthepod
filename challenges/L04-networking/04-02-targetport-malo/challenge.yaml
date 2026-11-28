@@ -1,0 +1,12 @@
+id: "04-02"
+title: "El servicio rechaza conexiones"
+level: 4
+type: troubleshooting
+difficulty: medium
+xp: 40
+certs: [CKA, CKAD]
+topics: [services, targetPort, troubleshooting]
+estimated_minutes: 12
+prerequisites: []
+namespaces: [c0402]
+timeout: 1440

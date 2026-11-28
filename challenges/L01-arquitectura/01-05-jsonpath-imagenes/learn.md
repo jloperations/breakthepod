@@ -1,0 +1,2 @@
+- [JSONPath](https://kubernetes.io/docs/reference/kubectl/jsonpath/)
+- [kubectl cheat sheet](https://kubernetes.io/docs/reference/kubectl/quick-reference/)

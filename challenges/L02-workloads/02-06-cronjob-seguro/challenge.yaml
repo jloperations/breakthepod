@@ -1,0 +1,12 @@
+id: "02-06"
+title: "Tarea programada sin solapes"
+level: 2
+type: task
+difficulty: easy
+xp: 30
+certs: [CKA, CKAD]
+topics: [cronjobs, concurrencyPolicy]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0206]
+timeout: 960

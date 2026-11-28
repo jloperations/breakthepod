@@ -1,0 +1,12 @@
+id: "03-05"
+title: "Configuración congelada"
+level: 3
+type: task
+difficulty: easy
+xp: 20
+certs: [CKAD]
+topics: [configmaps, immutable]
+estimated_minutes: 5
+prerequisites: []
+namespaces: [c0305]
+timeout: 600

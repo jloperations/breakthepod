@@ -1,0 +1,12 @@
+id: "01-05"
+title: "Inventario de imágenes"
+level: 1
+type: task
+difficulty: medium
+xp: 30
+certs: [CKA, CKAD]
+topics: [kubectl, jsonpath]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0105]
+timeout: 1200

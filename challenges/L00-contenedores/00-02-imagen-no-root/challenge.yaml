@@ -1,0 +1,12 @@
+id: "00-02"
+title: "Imagen que corre como root"
+level: 0
+type: task
+difficulty: easy
+xp: 25
+certs: [CKA, CKAD]
+topics: [dockerfile, seguridad]
+estimated_minutes: 10
+prerequisites: []
+namespaces: []
+timeout: 1200

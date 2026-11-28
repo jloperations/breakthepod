@@ -1,0 +1,12 @@
+id: "04-06"
+title: "Egress denegado: ni DNS"
+level: 4
+type: troubleshooting
+difficulty: hard
+xp: 60
+certs: [CKA, CKS]
+topics: [networkpolicy, dns, egress]
+estimated_minutes: 15
+prerequisites: []
+namespaces: [c0406]
+timeout: 1800

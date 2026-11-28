@@ -1,0 +1,2 @@
+- [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
+- [Taints](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)

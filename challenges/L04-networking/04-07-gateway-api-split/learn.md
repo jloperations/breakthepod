@@ -1,0 +1,2 @@
+- [Gateway API](https://gateway-api.sigs.k8s.io/)
+- [Traffic splitting](https://gateway-api.sigs.k8s.io/guides/traffic-splitting/)

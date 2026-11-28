@@ -1,0 +1,12 @@
+id: "02-01"
+title: "Despliegue sin cortes"
+level: 2
+type: task
+difficulty: medium
+xp: 35
+certs: [CKA, CKAD]
+topics: [deployments, rolling-update]
+estimated_minutes: 10
+prerequisites: []
+namespaces: [c0201]
+timeout: 1200

@@ -1,0 +1,12 @@
+id: "02-07"
+title: "El pod que no pasa de Init"
+level: 2
+type: troubleshooting
+difficulty: medium
+xp: 45
+certs: [CKA, CKAD]
+topics: [init-containers, services, troubleshooting]
+estimated_minutes: 12
+prerequisites: []
+namespaces: [c0207]
+timeout: 1440

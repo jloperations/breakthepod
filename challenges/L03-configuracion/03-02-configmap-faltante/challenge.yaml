@@ -1,0 +1,12 @@
+id: "03-02"
+title: "Error de configuración al crear el contenedor"
+level: 3
+type: troubleshooting
+difficulty: easy
+xp: 30
+certs: [CKA, CKAD]
+topics: [configmaps, troubleshooting]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0302]
+timeout: 960

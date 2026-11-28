@@ -1,0 +1,1 @@
+- [Labels y selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)

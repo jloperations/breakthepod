@@ -1,0 +1,12 @@
+id: "00-07"
+title: "Publicar en el registry local"
+level: 0
+type: task
+difficulty: easy
+xp: 20
+certs: [CKA, CKAD]
+topics: [registry, tags]
+estimated_minutes: 8
+prerequisites: []
+namespaces: []
+timeout: 960

@@ -1,0 +1,2 @@
+- [Límites de recursos](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Exit codes](https://kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure/)

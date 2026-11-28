@@ -1,0 +1,12 @@
+id: "02-08"
+title: "El contenedor al que matan"
+level: 2
+type: troubleshooting
+difficulty: medium
+xp: 45
+certs: [CKA, CKAD]
+topics: [oomkilled, resources, troubleshooting]
+estimated_minutes: 12
+prerequisites: []
+namespaces: [c0208]
+timeout: 1440

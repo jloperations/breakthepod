@@ -1,0 +1,1 @@
+- [ConfigMap inmutable](https://kubernetes.io/docs/concepts/configuration/configmap/#configmap-immutable)

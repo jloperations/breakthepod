@@ -1,0 +1,3 @@
+- [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
+- [Labels y selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
+- [Ciclo de vida del Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)

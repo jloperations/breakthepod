@@ -1,0 +1,12 @@
+id: "00-01"
+title: "Un contenedor con límites"
+level: 0
+type: task
+difficulty: easy
+xp: 20
+certs: [CKAD]
+topics: [cgroups, docker]
+estimated_minutes: 5
+prerequisites: []
+namespaces: []
+timeout: 600

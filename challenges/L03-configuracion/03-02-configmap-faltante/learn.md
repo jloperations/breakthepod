@@ -1,0 +1,2 @@
+- [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/)
+- [Depurar pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)

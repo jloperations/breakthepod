@@ -1,0 +1,2 @@
+- [kubectl cheat sheet](https://kubernetes.io/docs/reference/kubectl/quick-reference/)
+- [Gestión declarativa](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)

@@ -1,0 +1,2 @@
+- [Dockerfile USER](https://docs.docker.com/reference/dockerfile/#user)
+- [securityContext](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

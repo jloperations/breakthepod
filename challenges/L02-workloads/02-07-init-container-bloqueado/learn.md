@@ -1,0 +1,2 @@
+- [Init containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
+- [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)

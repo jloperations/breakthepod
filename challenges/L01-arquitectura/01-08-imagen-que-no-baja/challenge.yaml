@@ -1,0 +1,12 @@
+id: "01-08"
+title: "Pod atascado al arrancar"
+level: 1
+type: troubleshooting
+difficulty: easy
+xp: 30
+certs: [CKA, CKAD]
+topics: [pods, troubleshooting, imagepull]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0108]
+timeout: 960

@@ -1,0 +1,2 @@
+- [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets)
+- [Buenas prácticas con Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/)

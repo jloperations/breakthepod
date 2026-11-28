@@ -1,0 +1,10 @@
+kubeProxyReplacement: true
+k8sServiceHost: k8slab-control-plane
+k8sServicePort: 6443
+ipam: {mode: kubernetes}
+operator: {replicas: 1}
+hubble:
+  enabled: true
+  relay: {enabled: true}
+gatewayAPI:
+  enabled: true

@@ -1,0 +1,12 @@
+id: "04-08"
+title: "Certificado firmado por una CA local"
+level: 4
+type: task
+difficulty: hard
+xp: 70
+certs: [CKS, CKA]
+topics: [cert-manager, tls, pki]
+estimated_minutes: 20
+prerequisites: []
+namespaces: [c0408]
+timeout: 2400

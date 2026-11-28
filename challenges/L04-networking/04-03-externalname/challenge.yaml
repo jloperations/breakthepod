@@ -1,0 +1,12 @@
+id: "04-03"
+title: "Alias a un servicio externo"
+level: 4
+type: task
+difficulty: easy
+xp: 20
+certs: [CKAD]
+topics: [services, externalname]
+estimated_minutes: 6
+prerequisites: []
+namespaces: [c0403]
+timeout: 720

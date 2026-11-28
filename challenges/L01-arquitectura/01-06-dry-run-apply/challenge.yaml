@@ -1,0 +1,12 @@
+id: "01-06"
+title: "Del dry-run al apply"
+level: 1
+type: task
+difficulty: easy
+xp: 25
+certs: [CKA, CKAD]
+topics: [kubectl, dry-run, manifests]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0106]
+timeout: 960

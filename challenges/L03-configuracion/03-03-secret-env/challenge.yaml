@@ -1,0 +1,12 @@
+id: "03-03"
+title: "Credenciales en un Secret"
+level: 3
+type: task
+difficulty: easy
+xp: 25
+certs: [CKA, CKAD]
+topics: [secrets, env]
+estimated_minutes: 8
+prerequisites: []
+namespaces: [c0303]
+timeout: 960

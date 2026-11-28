@@ -1,0 +1,12 @@
+id: "04-05"
+title: "Solo entran los autorizados"
+level: 4
+type: task
+difficulty: hard
+xp: 60
+certs: [CKA, CKAD, CKS]
+topics: [networkpolicy, cilium]
+estimated_minutes: 15
+prerequisites: []
+namespaces: [c0405]
+timeout: 1800

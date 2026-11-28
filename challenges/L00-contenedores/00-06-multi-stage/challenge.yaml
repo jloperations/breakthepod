@@ -1,0 +1,12 @@
+id: "00-06"
+title: "Del compilador a producción"
+level: 0
+type: task
+difficulty: medium
+xp: 35
+certs: [CKS, CKAD]
+topics: [multi-stage, distroless]
+estimated_minutes: 15
+prerequisites: []
+namespaces: []
+timeout: 1800

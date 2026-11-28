@@ -1,0 +1,12 @@
+id: "01-03"
+title: El pod que no deja de reiniciarse
+level: 1
+type: troubleshooting
+difficulty: medium
+xp: 40
+certs: [CKA, CKAD]
+topics: [pods, lifecycle, restartPolicy]
+estimated_minutes: 10
+prerequisites: ["01-01"]
+namespaces: [lab-0103]
+timeout: 900
