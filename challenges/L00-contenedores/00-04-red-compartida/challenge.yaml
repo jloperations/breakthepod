@@ -1,5 +1,6 @@
 id: "00-04"
 title: "Dos contenedores, una red"
+title_en: "Two containers, one network"
 level: 0
 type: task
 difficulty: medium

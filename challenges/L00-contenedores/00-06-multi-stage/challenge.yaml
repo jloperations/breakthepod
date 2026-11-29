@@ -1,5 +1,6 @@
 id: "00-06"
 title: "Del compilador a producción"
+title_en: "From compiler to production"
 level: 0
 type: task
 difficulty: medium

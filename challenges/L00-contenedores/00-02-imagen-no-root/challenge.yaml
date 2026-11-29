@@ -1,5 +1,6 @@
 id: "00-02"
 title: "Imagen que corre como root"
+title_en: "An image that runs as root"
 level: 0
 type: task
 difficulty: easy

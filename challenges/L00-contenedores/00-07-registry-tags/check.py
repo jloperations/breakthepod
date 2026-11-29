@@ -1,3 +1,6 @@
+from k8slab.engine import tr
+
+
 def check(k):
     r = []
     t = lambda c, m: r.append((bool(c), m))
@@ -9,7 +12,7 @@ def check(k):
         except Exception:
             return None
     a, b = dg("v1"), dg("stable")
-    t(a, "Existe `lab/tools:v1`")
-    t(b, "Existe `lab/tools:stable`")
-    t(a and a == b, "Ambos tags tienen el mismo digest")
+    t(a, tr("Existe `lab/tools:v1`", "`lab/tools:v1` exists"))
+    t(b, tr("Existe `lab/tools:stable`", "`lab/tools:stable` exists"))
+    t(a and a == b, tr("Ambos tags tienen el mismo digest", "Both tags have the same digest"))
     return r

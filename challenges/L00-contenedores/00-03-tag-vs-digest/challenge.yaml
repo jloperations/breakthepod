@@ -1,5 +1,6 @@
 id: "00-03"
 title: "Tags mutables, digests inmutables"
+title_en: "Mutable tags, immutable digests"
 level: 0
 type: task
 difficulty: medium
