@@ -1,5 +1,6 @@
 id: "01-08"
 title: "Pod atascado al arrancar"
+title_en: "Pod stuck at startup"
 level: 1
 type: troubleshooting
 difficulty: easy

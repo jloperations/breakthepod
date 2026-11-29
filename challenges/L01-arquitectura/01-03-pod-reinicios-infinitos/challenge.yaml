@@ -1,5 +1,6 @@
 id: "01-03"
 title: El pod que no deja de reiniciarse
+title_en: "The pod that keeps restarting"
 level: 1
 type: troubleshooting
 difficulty: medium
