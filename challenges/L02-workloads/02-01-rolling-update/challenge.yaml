@@ -1,5 +1,6 @@
 id: "02-01"
 title: "Despliegue sin cortes"
+title_en: "Zero-downtime deploy"
 level: 2
 type: task
 difficulty: medium

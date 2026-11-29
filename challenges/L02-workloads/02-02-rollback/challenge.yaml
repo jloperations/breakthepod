@@ -1,5 +1,6 @@
 id: "02-02"
 title: "Despliegue roto: vuelve atrás"
+title_en: "Broken deploy: roll it back"
 level: 2
 type: troubleshooting
 difficulty: easy

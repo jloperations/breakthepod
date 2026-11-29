@@ -1,5 +1,6 @@
 id: "02-07"
 title: "El pod que no pasa de Init"
+title_en: "The pod stuck in Init"
 level: 2
 type: troubleshooting
 difficulty: medium
