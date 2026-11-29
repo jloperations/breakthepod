@@ -21,7 +21,14 @@ class Challenge:
         self.id = self.meta["id"]
 
     def __getitem__(self, k):
+        if lang() == "en" and f"{k}_en" in self.meta:
+            return self.meta[f"{k}_en"]
         return self.meta.get(k)
+
+    def text(self, name):
+        """Contenido de name.md en el idioma activo (si no hay traducción, el español)."""
+        en = self.path / f"{name}.en.md"
+        return (en if lang() == "en" and en.exists() else self.path / f"{name}.md").read_text()
 
     def script(self, name):
         for ext in (".sh", ".py"):
@@ -50,7 +57,7 @@ class Challenge:
             return [(False, tr(f"Error al validar: {e}", f"Validation error: {e}"))]
 
     def hints(self):
-        text = (self.path / "hints.md").read_text()
+        text = self.text("hints")
         return [p.strip() for p in text.split("## ")[1:]]
 
     def reset(self):

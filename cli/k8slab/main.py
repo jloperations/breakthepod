@@ -50,7 +50,7 @@ def _prepare(c):
 
 
 def _show(c):
-    con.print(Markdown((c.path / "README.md").read_text()))
+    con.print(Markdown(c.text("README")))
     con.print(tr(f"\n[dim]Tiempo estimado: {c['estimated_minutes']} min · {c['xp']} XP · `k8slab check` al terminar[/]",
                  f"\n[dim]Estimated time: {c['estimated_minutes']} min · {c['xp']} XP · run `k8slab check` when done[/]"))
 
@@ -155,7 +155,7 @@ def restart(cid: str = typer.Argument(None)):
                   "Show the task (without touching the cluster). No ID: the active challenge."))
 def show(cid: str = typer.Argument(None)):
     c = _chal(_id(cid))
-    con.print(Markdown((c.path / "README.md").read_text()))
+    con.print(Markdown(c.text("README")))
 
 
 @app.command(help=tr("Valida el estado del clúster.", "Validate your solution against the cluster."))
@@ -224,7 +224,7 @@ def solution(cid: str = typer.Argument(None), force: bool = typer.Option(False, 
     if r["hints"] < 3 and not force:
         con.print(tr("[yellow]Pide primero las 3 pistas o usa --force.[/]", "[yellow]Ask for the 3 hints first or use --force.[/]"))
         raise typer.Exit(1)
-    con.print(Markdown((c.path / "solution.md").read_text()))
+    con.print(Markdown(c.text("solution")))
 
 
 @app.command(help=tr("Limpia los recursos del reto (o de todos).", "Clean up a challenge's resources (or all of them)."))
