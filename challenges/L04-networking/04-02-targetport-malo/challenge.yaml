@@ -1,5 +1,6 @@
 id: "04-02"
 title: "El servicio rechaza conexiones"
+title_en: "The service refuses connections"
 level: 4
 type: troubleshooting
 difficulty: medium

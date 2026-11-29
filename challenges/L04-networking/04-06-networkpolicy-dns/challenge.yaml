@@ -1,5 +1,6 @@
 id: "04-06"
 title: "Egress denegado: ni DNS"
+title_en: "Egress denied: not even DNS"
 level: 4
 type: troubleshooting
 difficulty: hard

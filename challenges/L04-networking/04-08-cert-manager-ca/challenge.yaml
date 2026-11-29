@@ -1,5 +1,6 @@
 id: "04-08"
 title: "Certificado firmado por una CA local"
+title_en: "A certificate signed by a local CA"
 level: 4
 type: task
 difficulty: hard

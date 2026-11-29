@@ -1,5 +1,6 @@
 id: "04-07"
 title: "Reparto de tráfico con Gateway API"
+title_en: "Traffic splitting with Gateway API"
 level: 4
 type: task
 difficulty: hard
