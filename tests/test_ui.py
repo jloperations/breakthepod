@@ -34,6 +34,10 @@ assert next(c for c in state["challenges"] if c["id"] == "00-01")["missing"] == 
 code, body = req("GET", "/api/challenge/01-01")
 assert code == 200 and "<h" in json.loads(body)["html"]
 assert req("GET", "/api/challenge/../../x")[0] == 404
+assert req("POST", "/api/lang/en")[0] == 403                       # sin cabecera no se cambia
+assert req("POST", "/api/lang/en", headers={"X-K8slab": "1"})[0] == 200
+assert json.loads(req("GET", "/api/state")[1])["lang"] == "en"
+assert req("POST", "/api/lang/es", headers={"X-K8slab": "1"})[0] == 200
 assert "<script>" not in ui.render("<script>alert(1)</script>")
 
 assert req("GET", "/api/state", headers={"Host": "evil.example"})[0] == 403

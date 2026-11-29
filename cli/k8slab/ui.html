@@ -150,6 +150,7 @@ dl.facts { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin: 1.25rem 0
 .status { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .5rem 1rem; font: .85rem var(--mono); color: var(--dim) }
 .status progress { inline-size: 7rem }
 #term pre { flex: 1; margin: 0; padding: .5rem 1rem 1.5rem; overflow: auto; overscroll-behavior: contain; font: .85rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+:root:lang(en) #term pre:empty::before { content: "Output from Start, Check and hints shows up here." }
 #term pre:empty::before { content: "Aquí verás la salida de Start, Check, y las pistas."; color: var(--dim); font-family: "Avenir Next", system-ui, sans-serif }
 .fail { color: var(--bad) } .pass { color: var(--ok) }
 
@@ -179,55 +180,56 @@ dialog form { display: flex; justify-content: flex-end; gap: .5rem }
 </style>
 </head>
 <body>
-<a class="skip" href="#detail">Saltar al contenido</a>
+<a class="skip" href="#detail" data-en="Skip to content">Saltar al contenido</a>
 <header>
-  <h1><button type="button" class="brand" id="go-home" title="Ver el mapa del clúster">
+  <h1><button type="button" class="brand" id="go-home" title="Ver el mapa del clúster" data-en-title="View the cluster map">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1 30 9v14L16 31 2 23V9z"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 6v7M16 19v7M7.3 11l6 3.5M18.7 17.5l6 3.5M7.3 21l6-3.5M18.7 14.5l6-3.5"/></g></svg>
     k8slab</button></h1>
   <ul class="stats">
-    <li id="cluster">Clúster <b>…</b></li>
-    <li>Nivel <b id="level">–</b></li>
-    <li><b id="xp">–</b> XP <progress id="xpbar" max="100" value="0" aria-label="XP hasta el siguiente nivel"></progress></li>
-    <li>Retos <b id="count">–</b> <progress id="allbar" max="1" value="0" aria-label="Retos superados"></progress></li>
+    <li id="cluster">… <b>…</b></li>
+    <li><span data-en="Level">Nivel</span> <b id="level">–</b></li>
+    <li><b id="xp">–</b> XP <progress id="xpbar" max="100" value="0" aria-label="XP hasta el siguiente nivel" data-en-aria-label="XP to the next level"></progress></li>
+    <li><span data-en="Challenges">Retos</span> <b id="count">–</b> <progress id="allbar" max="1" value="0" aria-label="Retos superados" data-en-aria-label="Completed challenges"></progress></li>
   </ul>
-  <div role="tablist" aria-label="Secciones">
-    <button type="button" role="tab" id="tab-ch" aria-selected="true">Retos</button>
-    <button type="button" role="tab" id="tab-bad" aria-selected="false" tabindex="-1">Insignias <span id="badge-count"></span></button>
+  <div role="tablist" aria-label="Secciones" data-en-aria-label="Sections">
+    <button type="button" role="tab" id="tab-ch" aria-selected="true" data-en="Challenges">Retos</button>
+    <button type="button" role="tab" id="tab-bad" aria-selected="false" tabindex="-1"><span data-en="Badges">Insignias</span> <span id="badge-count"></span></button>
   </div>
+  <select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select>
 </header>
 
 <main>
   <div role="tabpanel" id="p-ch" aria-labelledby="tab-ch">
-    <nav aria-label="Retos">
+    <nav aria-label="Retos" data-en-aria-label="Challenges">
       <div class="filters">
-        <input id="q" type="search" placeholder="Buscar reto…  ( / )" aria-label="Buscar reto">
-        <select id="cert" aria-label="Certificación"><option value="">Toda certificación</option></select>
-        <select id="status" aria-label="Estado"><option value="">Todo estado</option><option value="todo">Pendientes</option><option value="done">Superados</option><option value="open">Desbloqueados</option></select>
+        <input id="q" type="search" placeholder="Buscar reto…  ( / )" aria-label="Buscar reto" data-en-placeholder="Search…  ( / )" data-en-aria-label="Search challenge">
+        <select id="cert" aria-label="Certificación" data-en-aria-label="Certification"><option value="" data-en="All certs">Toda certificación</option></select>
+        <select id="status" aria-label="Estado" data-en-aria-label="Status"><option value="" data-en="Any status">Todo estado</option><option value="todo" data-en="Pending">Pendientes</option><option value="done" data-en="Completed">Superados</option><option value="open" data-en="Unlocked">Desbloqueados</option></select>
       </div>
       <div id="levels"></div>
     </nav>
     <section class="page" id="detail" tabindex="-1">
       <div class="column">
         <div id="home">
-          <h2>Tu clúster de retos</h2>
-          <p id="suggest-text">Cargando…</p>
+          <h2 data-en="Your challenge cluster">Tu clúster de retos</h2>
+          <p id="suggest-text">…</p>
           <button type="button" class="primary" id="suggest" hidden></button>
           <ul class="legend">
-            <li><span class="hex s-done"></span>Superado</li><li><span class="hex s-active"></span>Activo</li>
-            <li><span class="hex s-open"></span>Disponible</li><li><span class="hex s-locked"></span>Bloqueado</li>
+            <li><span class="hex s-done"></span><span data-en="Completed">Superado</span></li><li><span class="hex s-active"></span><span data-en="Active">Activo</span></li>
+            <li><span class="hex s-open"></span><span data-en="Available">Disponible</span></li><li><span class="hex s-locked"></span><span data-en="Locked">Bloqueado</span></li>
           </ul>
-          <ul id="map" aria-label="Retos por nivel"></ul>
+          <ul id="map" aria-label="Retos por nivel" data-en-aria-label="Challenges by level"></ul>
         </div>
         <div id="challenge" hidden>
           <div class="title"><span class="hex" id="hex" aria-hidden="true"></span><div><h2 id="title"></h2><p id="subtitle"></p></div></div>
           <dl class="facts" id="facts"></dl>
-          <div class="siblings" id="siblings" role="group" aria-label="Retos de este nivel"></div>
+          <div class="siblings" id="siblings" role="group" aria-label="Retos de este nivel" data-en-aria-label="Challenges in this level"></div>
           <p class="notice" id="notice" hidden></p>
-          <div class="toolbar" role="group" aria-label="Acciones del reto">
+          <div class="toolbar" role="group" aria-label="Acciones del reto" data-en-aria-label="Challenge actions">
             <button type="button" class="run" data-a="start">Start</button>
             <button type="button" class="run" data-a="check">Check</button>
-            <button type="button" class="run" data-a="hint">Pista (−5 XP)</button>
-            <button type="button" class="run" data-a="solution">Solución</button>
+            <button type="button" class="run" data-a="hint" data-en="Hint (−5 XP)">Pista (−5 XP)</button>
+            <button type="button" class="run" data-a="solution" data-en="Solution">Solución</button>
             <span class="gap"></span>
             <button type="button" class="run danger" data-a="restart">Restart</button>
             <button type="button" class="run danger" data-a="reset">Reset</button>
@@ -240,16 +242,16 @@ dialog form { display: flex; justify-content: flex-end; gap: .5rem }
   <div role="tabpanel" id="p-bad" aria-labelledby="tab-bad" hidden>
     <section class="page">
       <div class="column">
-        <h2>Insignias</h2>
-        <p>Se ganan al superar retos. Una vez ganadas, no se pierden.</p>
+        <h2 data-en="Badges">Insignias</h2>
+        <p data-en="Earned by completing challenges. Once earned, you keep them.">Se ganan al superar retos. Una vez ganadas, no se pierden.</p>
         <ul id="medals"></ul>
       </div>
     </section>
   </div>
-  <aside id="term" aria-label="Consola">
-    <div class="bar"><h2>Consola</h2><button type="button" id="copy-out">Copiar salida</button></div>
-    <div class="status"><span id="cmd">En espera</span><progress id="busy" aria-label="Comando en curso" hidden></progress><span id="elapsed"></span></div>
-    <pre id="out" tabindex="0" aria-label="Salida del comando"></pre>
+  <aside id="term" aria-label="Consola" data-en-aria-label="Console">
+    <div class="bar"><h2 data-en="Console">Consola</h2><button type="button" id="copy-out" data-en="Copy output">Copiar salida</button></div>
+    <div class="status"><span id="cmd" data-en="Idle">En espera</span><progress id="busy" aria-label="Comando en curso" data-en-aria-label="Command running" hidden></progress><span id="elapsed"></span></div>
+    <pre id="out" tabindex="0" aria-label="Salida del comando" data-en-aria-label="Command output"></pre>
   </aside>
 </main>
 
@@ -259,18 +261,30 @@ dialog form { display: flex; justify-content: flex-end; gap: .5rem }
   <h2 id="confirm-title"></h2>
   <p id="confirm-text"></p>
   <form method="dialog">
-    <button value="cancel" autofocus>Cancelar</button>
+    <button value="cancel" autofocus data-en="Cancel">Cancelar</button>
     <button value="ok" id="confirm-ok" class="danger"></button>
   </form>
 </dialog>
 
 <script>
 const $ = id => document.getElementById(id);
-const CONFIRM = {
-  restart: ["¿Recrear el entorno?", "Se rehace desde cero y pierdes los cambios que hayas hecho en este reto.", "Restart"],
-  reset: ["¿Borrar los recursos del reto?", "Se eliminan sus namespaces del clúster.", "Reset"],
-  solution: ["¿Ver la solución?", "Aún no has pedido las 3 pistas.", "Ver solución"],
-};
+let LANG = "es", localized = "";
+const tr = (es, en) => LANG === "en" ? en : es;
+const confirmation = action => ({
+  restart: [tr("¿Recrear el entorno?", "Recreate the environment?"), tr("Se rehace desde cero y pierdes los cambios que hayas hecho en este reto.", "It is rebuilt from scratch and you lose your changes in this challenge."), "Restart"],
+  reset: [tr("¿Borrar los recursos del reto?", "Delete the challenge resources?"), tr("Se eliminan sus namespaces del clúster.", "Its namespaces are removed from the cluster."), "Reset"],
+  solution: [tr("¿Ver la solución?", "Show the solution?"), tr("Aún no has pedido las 3 pistas.", "You haven't asked for the 3 hints yet."), tr("Ver solución", "Show solution")],
+})[action];
+// el HTML va en español; data-en* trae la versión en inglés (cambiar de idioma recarga la página)
+function localize() {
+  document.documentElement.lang = LANG; $("lang").value = LANG;
+  if (LANG !== "en") return;
+  for (const e of document.querySelectorAll("*"))
+    for (const { name, value } of [...e.attributes]) {
+      if (name === "data-en") e.textContent = value;
+      else if (name.startsWith("data-en-")) e.setAttribute(name.slice(8), value);
+    }
+}
 let S = { challenges: [] }, sel = null, running = false, started = 0, lastCmd = "";
 const open = new Set();
 
@@ -283,16 +297,17 @@ const el = (tag, props, ...kids) => { const e = Object.assign(document.createEle
 const say = text => { $("announce").textContent = ""; requestAnimationFrame(() => $("announce").textContent = text); };
 const current = () => S.challenges.find(c => c.id === sel);
 const kindOf = c => c.done ? "done" : c.id === S.active ? "active" : c.locked ? "locked" : "open";
-const LABEL = { done: "superado", active: "activo", locked: "bloqueado", open: "disponible" };
+const label = kind => ({ done: tr("superado", "completed"), active: tr("activo", "active"), locked: tr("bloqueado", "locked"), open: tr("disponible", "available") })[kind];
 const NAMES = { configuracion: "configuración", operacion: "operación", gitops: "GitOps" };   // las carpetas van sin tildes
-const levelName = group => { const n = group.replace(/^L\d+-/, ""); return NAMES[n] || n.replaceAll("-", " "); };
+const NAMES_EN = { contenedores: "containers", arquitectura: "architecture", configuracion: "configuration" };
+const levelName = group => { const n = group.replace(/^L\d+-/, ""); return tr(NAMES, NAMES_EN)[n] || n.replaceAll("-", " "); };
 function groupsOf(list) {
   const g = new Map();
   for (const c of list) { if (!g.has(c.group)) g.set(c.group, []); g.get(c.group).push(c); }
   return g;
 }
 function pod(c) {
-  const b = el("button", { type: "button", className: "pod hex s-" + kindOf(c), title: `${c.id} ${c.title} (${LABEL[kindOf(c)]})`, onclick: () => select(c.id) });
+  const b = el("button", { type: "button", className: "pod hex s-" + kindOf(c), title: `${c.id} ${c.title} (${label(kindOf(c))})`, onclick: () => select(c.id) });
   b.setAttribute("aria-label", b.title);
   b.setAttribute("aria-current", c.id === sel);
   return b;
@@ -304,9 +319,13 @@ function map() {
 
 async function refresh() {
   S = await api("/api/state");
+  // localize() solo una vez: repetirlo pisaría textos dinámicos como el estado de la consola
+  if (!localized) { LANG = localized = S.lang; localize(); }
+  else if (localized !== S.lang) return location.reload();
   const kind = S.cluster === "docker apagado" ? "apagado" : S.cluster;
-  $("cluster").replaceChildren("Clúster ", el("b", { className: kind },
-    (S.cluster === "activo" ? "● " : S.cluster === "pausado" ? "‖ " : "✕ ") + S.cluster));
+  const shown = tr(S.cluster, { activo: "running", pausado: "paused", "no existe": "not created", "docker apagado": "docker off" }[S.cluster]);
+  $("cluster").replaceChildren(tr("Clúster ", "Cluster "), el("b", { className: kind },
+    (S.cluster === "activo" ? "● " : S.cluster === "pausado" ? "‖ " : "✕ ") + shown));
   const done = S.challenges.filter(c => c.done).length;
   $("level").textContent = S.level; $("xp").textContent = S.xp; $("xpbar").value = S.xp % 100;
   $("count").textContent = done + "/" + S.challenges.length;
@@ -326,17 +345,18 @@ function medals() {
   $("medals").replaceChildren(...[...S.badges].sort((a, b) => (b.earned_at || 0) - (a.earned_at || 0)).map(b =>
     el("li", { className: b.earned_at ? "earned" : "" },
       el("div", { className: "hex", ariaHidden: "true" }, el("span", {}, b.icon)), el("b", {}, b.name), el("small", {}, b.how),
-      b.earned_at ? el("small", {}, "Ganada el " + new Date(b.earned_at * 1000).toLocaleDateString("es"))
-        : el("progress", { max: b.need, value: b.have, title: `${b.have} de ${b.need}` }),
-      ...(b.earned_at ? [] : [el("small", {}, `${b.have} de ${b.need}`)]))));
+      b.earned_at ? el("small", {}, tr("Ganada el ", "Earned on ") + new Date(b.earned_at * 1000).toLocaleDateString(LANG))
+        : el("progress", { max: b.need, value: b.have, title: `${b.have} ${tr("de", "of")} ${b.need}` }),
+      ...(b.earned_at ? [] : [el("small", {}, `${b.have} ${tr("de", "of")} ${b.need}`)]))));
 }
 
 function suggest() {
   const c = S.challenges.find(c => c.id === S.active) || S.challenges.find(c => !c.done && !c.locked);
   $("suggest").hidden = !c;
-  $("suggest-text").textContent = !c ? "Has superado todos los retos disponibles." :
-    c.id === S.active ? "Tienes un reto en marcha." : "Cada hexágono es un reto. Este es el siguiente que te toca:";
-  if (c) { $("suggest").textContent = `Abrir ${c.id}: ${c.title}`; $("suggest").onclick = () => select(c.id); }
+  $("suggest-text").textContent = !c ? tr("Has superado todos los retos disponibles.", "You have completed every available challenge.") :
+    c.id === S.active ? tr("Tienes un reto en marcha.", "You have a challenge in progress.") :
+    tr("Cada hexágono es un reto. Este es el siguiente que te toca:", "Each hexagon is a challenge. This is your next one:");
+  if (c) { $("suggest").textContent = `${tr("Abrir", "Open")} ${c.id}: ${c.title}`; $("suggest").onclick = () => select(c.id); }
 }
 
 function draw() {
@@ -352,11 +372,11 @@ function draw() {
       el("summary", {}, el("span", { className: "n" + (done === all.length ? " complete" : done ? " started" : ""), textContent: all[0].level }),
         el("b", {}, levelName(name)), el("span", {}, `${done}/${all.length}`)),
       el("ul", {}, ...shown.map(c => {
-        const [icon, kind, label] = c.done ? ["✔", "done", "superado"] : c.id === S.active ? ["▶", "active", "activo"] :
-          c.locked ? ["🔒", "locked", "bloqueado"] : ["○", "", "pendiente"];
-        const b = el("button", { type: "button", className: "item " + kind, title: label, onclick: () => select(c.id) },
+        const [icon, kind, text] = c.done ? ["✔", "done", label("done")] : c.id === S.active ? ["▶", "active", label("active")] :
+          c.locked ? ["🔒", "locked", label("locked")] : ["○", "", tr("pendiente", "pending")];
+        const b = el("button", { type: "button", className: "item " + kind, title: text, onclick: () => select(c.id) },
           el("span", { className: kind, ariaHidden: "true" }, icon), el("span", { className: "id" }, c.id),
-          el("span", { className: "t" }, c.title), el("span", { className: "sr" }, label));
+          el("span", { className: "t" }, c.title), el("span", { className: "sr" }, text));
         b.dataset.id = c.id;
         b.setAttribute("aria-current", c.id === sel);
         return el("li", {}, b);
@@ -364,7 +384,7 @@ function draw() {
     d.querySelector("summary").onclick = () => d.open ? open.delete(name) : open.add(name);
     return [d];
   });
-  $("levels").replaceChildren(...(nodes.length ? nodes : [el("p", { className: "empty" }, "Ningún reto coincide.")]));
+  $("levels").replaceChildren(...(nodes.length ? nodes : [el("p", { className: "empty" }, tr("Ningún reto coincide.", "No matching challenges."))]));
   if (focused) $("levels").querySelector(`[data-id="${focused}"]`)?.focus();
   header();
 }
@@ -375,16 +395,17 @@ function header() {
   if (c) {
     const kind = kindOf(c), siblings = S.challenges.filter(x => x.group === c.group);
     $("title").textContent = c.title;
-    $("subtitle").textContent = `Nivel ${c.level}, ${levelName(c.group)}. Reto ${LABEL[kind]}.`;
+    $("subtitle").textContent = `${tr("Nivel", "Level")} ${c.level}, ${levelName(c.group)}. ${tr("Reto", "Challenge")} ${label(kind)}.`;
     $("hex").textContent = c.id; $("hex").className = "hex s-" + kind;
     const fact = (name, value, className = "") => el("div", {}, el("dt", {}, name), el("dd", { className }, value));
-    $("facts").replaceChildren(fact("Dificultad", c.difficulty, c.difficulty), fact("Tipo", c.type), fact("Recompensa", c.xp + " XP"),
-      fact("Tiempo estimado", c.minutes + " min"), fact("Certificaciones", c.certs.join(", ") || "ninguna"),
-      ...(c.hints ? [fact("Pistas usadas", String(c.hints))] : []));
+    $("facts").replaceChildren(fact(tr("Dificultad", "Difficulty"), c.difficulty, c.difficulty), fact(tr("Tipo", "Type"), c.type), fact(tr("Recompensa", "Reward"), c.xp + " XP"),
+      fact(tr("Tiempo estimado", "Estimated time"), c.minutes + " min"), fact(tr("Certificaciones", "Certifications"), c.certs.join(", ") || tr("ninguna", "none")),
+      ...(c.hints ? [fact(tr("Pistas usadas", "Hints used"), String(c.hints))] : []));
     $("siblings").replaceChildren(...siblings.map(pod));
     $("notice").hidden = !c.locked;
     $("notice").textContent = c.locked ?
-      `🔒 Nivel bloqueado: supera ${c.missing} ${c.missing === 1 ? "reto" : "retos"} más del nivel ${c.level - 1}.` : "";
+      tr(`🔒 Nivel bloqueado: supera ${c.missing} ${c.missing === 1 ? "reto" : "retos"} más del nivel ${c.level - 1}.`,
+         `🔒 Level locked: complete ${c.missing} more level ${c.level - 1} ${c.missing === 1 ? "challenge" : "challenges"}.`) : "";
   }
   const primary = c && c.id === S.active ? "check" : "start";
   for (const b of document.querySelectorAll(".run")) {
@@ -399,21 +420,21 @@ async function select(id, scroll = true) {
   sel = id; open.add(c.group); history.replaceState(null, "", "#" + id); draw();
   let html;
   try { ({ html } = await api("/api/challenge/" + id)); }
-  catch (e) { html = ""; say("No se pudo cargar el enunciado: " + e.message); }
+  catch (e) { html = ""; say(tr("No se pudo cargar el enunciado: ", "Could not load the task: ") + e.message); }
   if (sel !== id) return;
   $("readme").innerHTML = html;   // HTML generado por el servidor sin HTML crudo
   // cada h2 abre un bloque; el objetivo se destaca
   let block;
   for (const node of [...$("readme").children]) {
     if (node.tagName === "H2") {
-      block = el("section", { className: /conseguir|objetivo/i.test(node.textContent) ? "goal" : "" });
+      block = el("section", { className: /conseguir|objetivo|achieve|goal/i.test(node.textContent) ? "goal" : "" });
       node.before(block);
     }
     block?.append(node);
   }
   for (const pre of $("readme").querySelectorAll("pre")) {
-    const wrap = el("div", { className: "code" }), b = el("button", { type: "button", textContent: "Copiar" });
-    b.setAttribute("aria-label", "Copiar bloque de código");
+    const wrap = el("div", { className: "code" }), b = el("button", { type: "button", textContent: tr("Copiar", "Copy") });
+    b.setAttribute("aria-label", tr("Copiar bloque de código", "Copy code block"));
     b.onclick = () => copy(b, pre.innerText.trim());
     pre.replaceWith(wrap); wrap.append(pre, b);
   }
@@ -425,8 +446,8 @@ async function copy(button, text) {
   let ok = true;
   try { await navigator.clipboard.writeText(text); } catch { ok = false; }
   button.dataset.label ||= button.textContent;
-  button.textContent = ok ? "✔ Copiado" : "✘ No se pudo copiar";
-  say(ok ? "Copiado" : "No se pudo copiar");
+  button.textContent = ok ? tr("✔ Copiado", "✔ Copied") : tr("✘ No se pudo copiar", "✘ Copy failed");
+  say(ok ? tr("Copiado", "Copied") : tr("No se pudo copiar", "Copy failed"));
   clearTimeout(button.timer);
   button.timer = setTimeout(() => button.textContent = button.dataset.label, 2000);
 }
@@ -441,13 +462,13 @@ function ask([title, text, ok]) {
 
 async function run(action) {
   const c = current(), body = { action, id: sel };
-  const needs = action === "solution" ? c.hints < 3 : action in CONFIRM;
-  if (needs && !await ask(CONFIRM[action])) return;
+  const needs = action === "solution" ? c.hints < 3 : !!confirmation(action);
+  if (needs && !await ask(confirmation(action))) return;
   if (action === "solution" && needs) body.force = true;
   try {
     await api("/api/run", { method: "POST", headers: { "X-K8slab": "1" }, body: JSON.stringify(body) });
   } catch (e) {
-    $("cmd").textContent = "No se pudo lanzar: " + e.message; $("cmd").className = "fail";
+    $("cmd").textContent = tr("No se pudo lanzar: ", "Could not run: ") + e.message; $("cmd").className = "fail";
     $("busy").hidden = true; $("out").textContent = ""; $("elapsed").textContent = ""; say($("cmd").textContent); return;
   }
   poll();
@@ -456,22 +477,22 @@ async function run(action) {
 // colorea las líneas de resultado sin interpretar HTML
 function paint(text) {
   $("out").replaceChildren(...text.split(/(?<=\n)/).filter(Boolean).map(line =>
-    el("span", { className: /^\s*(✔|¡|🏅)/u.test(line) ? "pass" : /^\s*✘/.test(line) ? "fail" : "" }, line)));
+    el("span", { className: /^\s*(✔|¡|🏅|Challenge completed)/u.test(line) ? "pass" : /^\s*✘/.test(line) ? "fail" : "" }, line)));
 }
 
 async function poll() {
   let j;
   try { j = await api("/api/job"); }
-  catch { $("cmd").textContent = "Sin conexión con k8slab ui; reintentando…"; return void setTimeout(poll, 3000); }
+  catch { $("cmd").textContent = tr("Sin conexión con k8slab ui; reintentando…", "Lost connection to k8slab ui; retrying…"); return void setTimeout(poll, 3000); }
   if (!j.cmd) return;
   const was = running; running = j.code === null; started = j.started; lastCmd = j.cmd;
-  const result = running ? "⏳ en curso" : j.code === 0 ? "✔ terminado" : `✘ falló (salida ${j.code})`;
+  const result = running ? tr("⏳ en curso", "⏳ running") : j.code === 0 ? tr("✔ terminado", "✔ done") : `✘ ${tr("falló (salida", "failed (exit")} ${j.code})`;
   $("cmd").textContent = `${j.cmd}  ${result}`;
   $("cmd").className = !running && j.code !== 0 ? "fail" : "";
   $("busy").hidden = !running;
   tick();
   const out = $("out"), stick = out.scrollTop + out.clientHeight >= out.scrollHeight - 5;
-  paint(j.output || (running ? "Esperando salida…" : "(sin salida)"));
+  paint(j.output || (running ? tr("Esperando salida…", "Waiting for output…") : tr("(sin salida)", "(no output)")));
   if (stick) out.scrollTop = out.scrollHeight;
   header();
   if (running) return void setTimeout(poll, 800);
@@ -505,6 +526,10 @@ document.addEventListener("keydown", e => {
 });
 $("go-home").onclick = () => { sel = null; history.replaceState(null, "", location.pathname); tab("tab-ch"); map(); draw(); };
 for (const b of document.querySelectorAll(".run")) b.onclick = () => run(b.dataset.a);
+$("lang").onchange = async e => {
+  await api("/api/lang/" + e.target.value, { method: "POST", headers: { "X-K8slab": "1" } });
+  location.reload();
+};
 $("copy-out").onclick = e => copy(e.target, $("out").textContent);
 
 refresh().then(() => {
