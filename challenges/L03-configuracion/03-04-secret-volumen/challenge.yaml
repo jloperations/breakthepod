@@ -1,5 +1,6 @@
 id: "03-04"
 title: "Clave privada solo lectura"
+title_en: "Read-only private key"
 level: 3
 type: task
 difficulty: medium
