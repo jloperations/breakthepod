@@ -10,6 +10,7 @@ CONTEXT = f"kind-{CLUSTER}"
 PROTECTED_NS = {"shoplab", "monitoring", "kube-system", "kube-public", "kube-node-lease", "default", "metallb-system", "cert-manager", "keda", "kyverno", "cnpg-system"}
 HINT_PENALTY = 5
 UNLOCK_RATIO = 0.7
+LANGS = ("es", "en")
 
 
 # ---------- retos ----------
@@ -46,7 +47,7 @@ class Challenge:
         try:
             return mod.check(Kube())
         except Exception as e:  # el clúster no responde, ns inexistente...
-            return [(False, f"Error al validar: {e}")]
+            return [(False, tr(f"Error al validar: {e}", f"Validation error: {e}"))]
 
     def hints(self):
         text = (self.path / "hints.md").read_text()
@@ -142,6 +143,16 @@ def level_unlocked(level, chals, done):
 
 def level_for_xp(xp):
     return xp // 100 + 1
+
+
+# ---------- idioma ----------
+def lang():
+    v = os.environ.get("K8SLAB_LANG") or kv_get("lang")
+    return v if v in LANGS else "es"
+
+
+def tr(es, en):
+    return en if lang() == "en" else es
 
 
 # ---------- ciclo de vida del clúster ----------

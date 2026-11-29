@@ -1,6 +1,7 @@
 """Tutor socrático (modo offline): lee el estado y formula preguntas guía, sin dar la solución."""
 import json, subprocess
 from . import engine as E
+from .engine import tr
 
 
 def _kc(*a):
@@ -42,9 +43,21 @@ Q = {
 }
 
 
+Q_EN = {
+    "waiting": "Pod {n} is waiting ({r}). What do the *Events* in `kubectl describe pod {n} -n {ns}` tell you? Which startup phase is failing?",
+    "terminated": "The container in {n} previously terminated with reason '{r}'. What does it mean? How would you check its usage or its previous logs (`--previous`)?",
+    "restarts": "{n} has {r} restarts. Who causes them: the app, a probe or the kernel? Where would you see it?",
+    "notready": "{n} is Running but not Ready. Which probe decides that, and what exactly is it checking?",
+    "pending": "{n} is still Pending. What does the scheduler say in the events? Are resources, taints, affinity or volumes involved?",
+    "noendpoints": "Service {n} has no ready endpoints. What links a Service to its pods? Compare both sides.",
+}
+
+
 def hint_ai(namespaces, level):
     obs = observe(namespaces)
     if not obs:
-        return ["No veo síntomas evidentes en los namespaces del reto. ¿Qué esperas que ocurra y qué comando te lo confirmaría?"]
-    out = [Q[k].format(ns=ns, n=n, r=r) for k, ns, n, r in obs[: max(1, level)]]
+        return [tr("No veo síntomas evidentes en los namespaces del reto. ¿Qué esperas que ocurra y qué comando te lo confirmaría?",
+                   "I see no obvious symptoms in the challenge namespaces. What do you expect to happen, and which command would confirm it?")]
+    q = Q_EN if E.lang() == "en" else Q
+    out = [q[k].format(ns=ns, n=n, r=r) for k, ns, n, r in obs[: max(1, level)]]
     return out
