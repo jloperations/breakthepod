@@ -1,0 +1,78 @@
+# Windows limpio -> WSL2 -> install.ps1 -> 40 retos -> reinicio de WSL
+name: windows
+on:
+  push:
+    branches: [windows-wsl]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  D: Ubuntu-24.04
+  K8SLAB_BRANCH: ${{ github.ref_name }}
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1, la que trae cualquier Windows
+    steps:
+      - uses: actions/checkout@v4
+      - name: Finales de línea con autocrlf de Windows
+        run: |
+          git config --get core.autocrlf
+          $bad = git ls-files --eol -- '*.sh' '*.py' 'challenges' | Select-String 'w/crlf'
+          if ($bad) { $bad; throw 'hay ficheros con CRLF' }
+          if (-not (git ls-files --eol install.ps1 | Select-String 'w/crlf')) { throw 'install.ps1 sin CRLF' }
+      - name: Sin Ubuntu, -Check debe avisar y fallar
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Check
+          if ($LASTEXITCODE -ne 1) { throw "esperaba 1, salió $LASTEXITCODE" }
+          exit 0
+      - name: Instalar Ubuntu en WSL2 con un usuario normal
+        run: |
+          wsl.exe --update
+          wsl.exe --set-default-version 2
+          wsl.exe --install -d $env:D --no-launch --web-download
+          wsl.exe -d $env:D -u root --exec true
+          if ($LASTEXITCODE) { ubuntu2404.exe install --root }
+          wsl.exe -d $env:D -u root --exec bash -c 'useradd -m -s /bin/bash -G sudo lab && echo ''lab ALL=(ALL) NOPASSWD:ALL'' > /etc/sudoers.d/lab && printf ''[boot]\nsystemd=true\n[user]\ndefault=lab\n'' > /etc/wsl.conf'
+          if ($LASTEXITCODE) { throw 'no se pudo preparar el usuario' }
+          wsl.exe --terminate $env:D
+          wsl.exe -l -v
+      - name: install.ps1, tests, panel y los 40 retos
+        run: |
+          function W($c) { wsl.exe -d $env:D --cd '~' --exec bash -lc $c; if ($LASTEXITCODE) { throw "fallo: $c" } }
+          function I([switch]$Check) {
+            powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Check:$Check
+            if ($LASTEXITCODE) { throw "install.ps1 salió $LASTEXITCODE" }
+          }
+          $keep = Start-Process wsl.exe -ArgumentList '-d', $env:D, '--exec', 'sleep', 'infinity' -PassThru -WindowStyle Hidden
+          W 'id; uname -r; free -h; ps -p 1 -o comm='
+          I -Check
+          I
+          I
+          W 'cd k8slab-free && make test-units'
+          W 'command -v explorer.exe'
+          W 'cd k8slab-free && .venv/bin/k8slab ui --no-browser'
+          curl.exe -fsS -m 20 http://localhost:9095/api/state -o state.json
+          if ($LASTEXITCODE) { throw 'el panel no responde desde Windows' }
+          if (-not (Select-String -Path state.json -Pattern '"cluster": "activo"')) { Get-Content state.json; throw 'el panel no ve el cluster' }
+          W 'cd k8slab-free && .venv/bin/k8slab ui --stop'
+          W 'cd k8slab-free && make test-challenges'
+      - name: Apagar WSL (como un reinicio) y retomar
+        run: |
+          function W($c) { wsl.exe -d $env:D --cd '~' --exec bash -lc $c; if ($LASTEXITCODE) { throw "fallo: $c" } }
+          wsl.exe --shutdown
+          $keep = Start-Process wsl.exe -ArgumentList '-d', $env:D, '--exec', 'sleep', 'infinity' -PassThru -WindowStyle Hidden
+          Start-Sleep 30
+          W 'docker ps -a --format ''{{.Names}} {{.Status}}'''
+          W 'cd k8slab-free && .venv/bin/k8slab resume'
+          W 'kubectl get nodes && kubectl get pods -A'
+          W 'cd k8slab-free && .venv/bin/python tests/run_challenges.py 00-03 01-02 04-01 04-05'
+      - name: Diagnóstico si algo falla
+        if: failure()
+        run: |
+          wsl.exe -l -v
+          wsl.exe -d $env:D --exec bash -lc 'free -h; df -h /; systemctl is-system-running; docker ps -a; kubectl get nodes; kubectl get pods -A; kubectl get events -A --sort-by=.lastTimestamp | tail -40'
+          exit 0

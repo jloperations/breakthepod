@@ -28,7 +28,9 @@ if (-not $Check) { wsl.exe --update *> $null }   # recent kernel: the cluster ne
 
 $mode = ''
 if ($Check) { $mode = '--check' }
-$cmd = "cd ~ && { [ -d k8slab-free ] || git clone $repo; } && cd k8slab-free && { git pull -q --ff-only || true; } && ./install.sh $mode"
+$ref = ''
+if ($env:K8SLAB_BRANCH) { $ref = "-b $env:K8SLAB_BRANCH" }   # to test a branch
+$cmd = "cd ~ && { [ -d k8slab-free ] || git clone $ref $repo; } && cd k8slab-free && { git pull -q --ff-only || true; } && ./install.sh $mode"
 wsl.exe -d $distro --exec bash -lc $cmd
 if ($LASTEXITCODE -ne 0) { Die 'Installation failed inside Ubuntu (see the message above).' }
 
