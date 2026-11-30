@@ -3,4 +3,4 @@
 ## Hint 2
 `kubectl config set-context --help`.
 ## Hint 3
-`kubectl config set-context lab-dev --cluster=kind-k8slab --user=kind-k8slab --namespace=dev`
+`kubectl config set-context lab-dev --cluster=kind-btp --user=kind-btp --namespace=dev`

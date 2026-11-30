@@ -12,4 +12,4 @@ To compile a Go program you need the full toolchain (hundreds of MB), but to run
 - It must still print `hola desde go`.
 
 ## Where to work
-The Dockerfile and the code are in `~/.k8slab/work/00-06`.
+The Dockerfile and the code are in `~/.btp/work/00-06`.

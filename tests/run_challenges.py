@@ -2,7 +2,7 @@
 import sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cli"))
-from k8slab import engine as E
+from btp import engine as E
 
 
 def passes(c, retries=40):

@@ -2,10 +2,18 @@
 # Levanta el laboratorio. Idempotente.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NAME=k8slab; REG=k8slab-registry; PORT=5001
+NAME=btp; REG=btp-registry; PORT=5001
 CILIUM=1.20.5; METALLB=0.16.2
 
 docker info >/dev/null 2>&1 || { echo "Docker no está en marcha (Mac: open -a OrbStack · Linux/WSL: sudo systemctl start docker)"; exit 1; }
+
+# La versión anterior (otro nombre) usa el mismo puerto 5001: hay que quitarla antes
+OLD="k8""slab"
+if kind get clusters 2>/dev/null | grep -qx "$OLD" || docker inspect "$OLD-registry" >/dev/null 2>&1; then
+  echo "✘ Queda el clúster de la versión anterior. Bórralo (tu progreso se conserva) y repite:" >&2
+  echo "    kind delete cluster --name $OLD; docker rm -f $OLD-registry" >&2
+  exit 1
+fi
 
 # Registry local
 if ! docker inspect "$REG" >/dev/null 2>&1; then

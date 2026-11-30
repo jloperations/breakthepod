@@ -1,11 +1,11 @@
-"""`k8slab ui` sin clúster: catálogo, rechazos de seguridad, comando único y Markdown sin HTML crudo."""
+"""`btp ui` sin clúster: catálogo, rechazos de seguridad, comando único y Markdown sin HTML crudo."""
 import json, os, sys, tempfile, threading, time
 from http.client import HTTPConnection
 from pathlib import Path
-os.environ["K8SLAB_HOME"] = tempfile.mkdtemp()   # no tocar el progreso real
+os.environ["BTP_HOME"] = tempfile.mkdtemp()   # no tocar el progreso real
 R = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(R / "cli")]
-from k8slab import ui
+from btp import ui
 
 srv = ui.make_server(0)
 port = srv.server_address[1]
@@ -19,12 +19,12 @@ def req(method, path, body=None, headers=None):
     return r.status, r.read().decode()
 
 
-def post(body, headers={"X-K8slab": "1"}):
+def post(body, headers={"X-Btp": "1"}):
     return req("POST", "/api/run", body, headers)[0]
 
 
 code, page = req("GET", "/")
-assert code == 200 and "k8slab" in page
+assert code == 200 and "BreakThePod" in page
 state = json.loads(req("GET", "/api/state")[1])
 first = next(c for c in state["challenges"] if c["id"] == "01-01")
 assert state["xp"] == 0 and first["title"] and not first["done"]
@@ -35,9 +35,9 @@ code, body = req("GET", "/api/challenge/01-01")
 assert code == 200 and "<h" in json.loads(body)["html"]
 assert req("GET", "/api/challenge/../../x")[0] == 404
 assert req("POST", "/api/lang/en")[0] == 403                       # sin cabecera no se cambia
-assert req("POST", "/api/lang/en", headers={"X-K8slab": "1"})[0] == 200
+assert req("POST", "/api/lang/en", headers={"X-Btp": "1"})[0] == 200
 assert json.loads(req("GET", "/api/state")[1])["lang"] == "en"
-assert req("POST", "/api/lang/es", headers={"X-K8slab": "1"})[0] == 200
+assert req("POST", "/api/lang/es", headers={"X-Btp": "1"})[0] == 200
 assert "<script>" not in ui.render("<script>alert(1)</script>")
 
 assert req("GET", "/api/state", headers={"Host": "evil.example"})[0] == 403
@@ -65,7 +65,7 @@ srv.server_close()
 import socket, subprocess
 with socket.socket() as s:
     s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]
-cli = lambda *a: subprocess.run([sys.executable, "-m", "k8slab.main", "ui", "--port", str(p), "--no-browser", *a],
+cli = lambda *a: subprocess.run([sys.executable, "-m", "btp.main", "ui", "--port", str(p), "--no-browser", *a],
                                 capture_output=True, text=True, timeout=30)
 assert not ui.alive(p)
 try:

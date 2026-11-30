@@ -11,4 +11,4 @@ The image `lab/bloated:1` only contains an `app.txt` of a few bytes, but it is h
 - The container must still print `hola`.
 
 ## Where to work
-The Dockerfile is in `~/.k8slab/work/00-05`. Check sizes with `docker images` and layers with `docker history`.
+The Dockerfile is in `~/.btp/work/00-05`. Check sizes with `docker images` and layers with `docker history`.

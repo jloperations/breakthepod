@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara un Mac (o Ubuntu/WSL2) para k8slab. Idempotente.
+# Prepara un Mac (o Ubuntu/WSL2) para BreakThePod. Idempotente.
 #   ./install.sh --check        solo diagnostica, no cambia nada
 #   ./install.sh                instala dependencias y levanta el clúster
 #   ./install.sh --no-cluster   instala dependencias sin levantar el clúster
@@ -65,7 +65,7 @@ CTX=$(docker context show)
 [ "$CTX" = orbstack ] || warn "docker usa el contexto '$CTX', no 'orbstack' (docker context use orbstack)."
 VM=$(( $(docker info --format '{{.MemTotal}}') / 1073741824 ))
 [ "$VM" -ge 5 ] || warn "Docker solo tiene ${VM} GB. Súbelo en OrbStack > Settings."
-if ! docker inspect k8slab-registry >/dev/null 2>&1 && lsof -nP -iTCP:5001 -sTCP:LISTEN >/dev/null 2>&1; then
+if ! docker inspect btp-registry >/dev/null 2>&1 && lsof -nP -iTCP:5001 -sTCP:LISTEN >/dev/null 2>&1; then
   die "El puerto 5001 está ocupado; libéralo y repite."
 fi
 
@@ -73,8 +73,8 @@ fi
 PY="$("$BREW" --prefix)/bin/python3"
 [ -x .venv/bin/python ] || "$PY" -m venv .venv
 .venv/bin/pip install -q -e .
-ok "CLI k8slab instalada"
+ok "CLI btp instalada"
 
 [ "$MODE" = --no-cluster ] || ./scripts/up.sh
 
-printf '\nListo. En cada terminal nueva:\n  source %s/.venv/bin/activate\n  k8slab list\n' "$PWD"
+printf '\nListo. En cada terminal nueva:\n  source %s/.venv/bin/activate\n  btp list\n' "$PWD"

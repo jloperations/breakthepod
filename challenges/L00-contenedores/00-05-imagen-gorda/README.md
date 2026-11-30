@@ -11,4 +11,4 @@ La imagen `lab/bloated:1` solo contiene un `app.txt` de pocos bytes, pero ocupa 
 - Que el contenedor siga imprimiendo `hola`.
 
 ## Dónde trabajar
-El Dockerfile está en `~/.k8slab/work/00-05`. Puedes ver tamaños con `docker images` y capas con `docker history`.
+El Dockerfile está en `~/.btp/work/00-05`. Puedes ver tamaños con `docker images` y capas con `docker history`.

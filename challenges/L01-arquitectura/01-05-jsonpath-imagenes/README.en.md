@@ -7,7 +7,7 @@
 Audit wants to know which images are running in namespace `c0105`.
 
 ## What you need to achieve
-- A file `~/.k8slab/work/01-05/images.txt`.
+- A file `~/.btp/work/01-05/images.txt`.
 - With the image of **every container** in the `c0105` pods (not just the first one of each pod).
 - **One per line, sorted alphabetically and without duplicates.**
 

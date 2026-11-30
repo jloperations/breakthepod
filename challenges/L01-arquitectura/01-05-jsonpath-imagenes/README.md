@@ -7,7 +7,7 @@
 Auditoría pide saber qué imágenes se están ejecutando en el namespace `c0105`.
 
 ## Qué tienes que conseguir
-- Un fichero `~/.k8slab/work/01-05/images.txt`.
+- Un fichero `~/.btp/work/01-05/images.txt`.
 - Con la imagen de **todos los contenedores** de los pods de `c0105` (no solo el primero de cada pod).
 - **Una por línea, ordenadas alfabéticamente y sin duplicados.**
 

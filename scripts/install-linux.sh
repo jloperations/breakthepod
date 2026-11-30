@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara Ubuntu (WSL2 en Windows) para k8slab. Idempotente. Lo llama ./install.sh
+# Prepara Ubuntu (WSL2 en Windows) para BreakThePod. Idempotente. Lo llama ./install.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODE=${1:-all}
@@ -51,17 +51,17 @@ if ! docker info >/dev/null 2>&1; then
   $SUDO systemctl enable --now docker >/dev/null 2>&1 || true
   if ! docker info >/dev/null 2>&1; then
     $SUDO docker info >/dev/null 2>&1 || die "Docker no arranca (si usas Docker Desktop, ábrelo y activa la integración WSL de esta distro)."
-    [ -z "${K8SLAB_SG:-}" ] || die "Sigue sin haber permiso sobre Docker. Cierra la terminal, ábrela y repite."
+    [ -z "${BTP_SG:-}" ] || die "Sigue sin haber permiso sobre Docker. Cierra la terminal, ábrela y repite."
     $SUDO usermod -aG docker "$(id -un)"
     warn "Te he añadido al grupo docker. En terminales ya abiertas: 'wsl --shutdown' (o cierra sesión)."
-    exec sg docker -c "K8SLAB_SG=1 ./install.sh $MODE"
+    exec sg docker -c "BTP_SG=1 ./install.sh $MODE"
   fi
 fi
 ok "Docker responde"
 
 # kind con 4 nodos agota los límites de inotify por defecto ("too many open files")
-printf 'fs.inotify.max_user_watches=524288\nfs.inotify.max_user_instances=512\n' | $SUDO tee /etc/sysctl.d/99-k8slab.conf >/dev/null
-$SUDO sysctl -q -p /etc/sysctl.d/99-k8slab.conf >/dev/null 2>&1 || warn "no pude subir los límites de inotify"
+printf 'fs.inotify.max_user_watches=524288\nfs.inotify.max_user_instances=512\n' | $SUDO tee /etc/sysctl.d/99-btp.conf >/dev/null
+$SUDO sysctl -q -p /etc/sysctl.d/99-btp.conf >/dev/null 2>&1 || warn "no pude subir los límites de inotify"
 
 # --- herramientas (solo las que falten), con versión fija y checksum
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
@@ -93,15 +93,15 @@ if ! command -v kubeseal >/dev/null; then
   tar -xzf "$TMP/$f" -C "$TMP" kubeseal; put "$TMP/kubeseal" kubeseal
 fi
 
-if ! docker inspect k8slab-registry >/dev/null 2>&1 && [ -n "$(ss -Hltn 'sport = :5001')" ]; then
+if ! docker inspect btp-registry >/dev/null 2>&1 && [ -n "$(ss -Hltn 'sport = :5001')" ]; then
   die "El puerto 5001 está ocupado; libéralo y repite."
 fi
 
 # --- CLI
 [ -x .venv/bin/pip ] || { rm -rf .venv; python3 -m venv .venv; }
 .venv/bin/pip install -q -e .
-ok "CLI k8slab instalada"
+ok "CLI btp instalada"
 
 [ "$MODE" = --no-cluster ] || ./scripts/up.sh
 
-printf '\nListo. En cada terminal nueva:\n  source %s/.venv/bin/activate\n  k8slab list\n' "$PWD"
+printf '\nListo. En cada terminal nueva:\n  source %s/.venv/bin/activate\n  btp list\n' "$PWD"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>k8slab</title>
+<title>BreakThePod</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -183,8 +183,8 @@ dialog form { display: flex; justify-content: flex-end; gap: .5rem }
 <a class="skip" href="#detail" data-en="Skip to content">Saltar al contenido</a>
 <header>
   <h1><button type="button" class="brand" id="go-home" title="Ver el mapa del clúster" data-en-title="View the cluster map">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1 30 9v14L16 31 2 23V9z"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 6v7M16 19v7M7.3 11l6 3.5M18.7 17.5l6 3.5M7.3 21l6-3.5M18.7 14.5l6-3.5"/></g></svg>
-    k8slab</button></h1>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 16.500l6.500 3.750v7.500L9 31.500l-6.500-3.750v-7.500zM23 16.500l6.500 3.750v7.500L23 31.500l-6.500-3.750v-7.500z"/><path fill="#ffb020" transform="rotate(17 18 8.500)" d="M18 1l6.500 3.750v7.500L18 16l-6.500-3.750v-7.500z"/></svg>
+    BreakThePod</button></h1>
   <ul class="stats">
     <li id="cluster">… <b>…</b></li>
     <li><span data-en="Level">Nivel</span> <b id="level">–</b></li>
@@ -466,7 +466,7 @@ async function run(action) {
   if (needs && !await ask(confirmation(action))) return;
   if (action === "solution" && needs) body.force = true;
   try {
-    await api("/api/run", { method: "POST", headers: { "X-K8slab": "1" }, body: JSON.stringify(body) });
+    await api("/api/run", { method: "POST", headers: { "X-Btp": "1" }, body: JSON.stringify(body) });
   } catch (e) {
     $("cmd").textContent = tr("No se pudo lanzar: ", "Could not run: ") + e.message; $("cmd").className = "fail";
     $("busy").hidden = true; $("out").textContent = ""; $("elapsed").textContent = ""; say($("cmd").textContent); return;
@@ -483,7 +483,7 @@ function paint(text) {
 async function poll() {
   let j;
   try { j = await api("/api/job"); }
-  catch { $("cmd").textContent = tr("Sin conexión con k8slab ui; reintentando…", "Lost connection to k8slab ui; retrying…"); return void setTimeout(poll, 3000); }
+  catch { $("cmd").textContent = tr("Sin conexión con btp ui; reintentando…", "Lost connection to btp ui; retrying…"); return void setTimeout(poll, 3000); }
   if (!j.cmd) return;
   const was = running; running = j.code === null; started = j.started; lastCmd = j.cmd;
   const result = running ? tr("⏳ en curso", "⏳ running") : j.code === 0 ? tr("✔ terminado", "✔ done") : `✘ ${tr("falló (salida", "failed (exit")} ${j.code})`;
@@ -527,7 +527,7 @@ document.addEventListener("keydown", e => {
 $("go-home").onclick = () => { sel = null; history.replaceState(null, "", location.pathname); tab("tab-ch"); map(); draw(); };
 for (const b of document.querySelectorAll(".run")) b.onclick = () => run(b.dataset.a);
 $("lang").onchange = async e => {
-  await api("/api/lang/" + e.target.value, { method: "POST", headers: { "X-K8slab": "1" } });
+  await api("/api/lang/" + e.target.value, { method: "POST", headers: { "X-Btp": "1" } });
   location.reload();
 };
 $("copy-out").onclick = e => copy(e.target, $("out").textContent);

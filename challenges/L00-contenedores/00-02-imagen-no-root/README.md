@@ -12,4 +12,4 @@ Seguridad ha revisado el Dockerfile de este reto y no lo aprueba: el contenedor 
 - Subirla al registry local (`localhost:5001`).
 
 ## Dónde trabajar
-El Dockerfile está en `~/.k8slab/work/00-02`. Usa `docker build` y `docker push`.
+El Dockerfile está en `~/.btp/work/00-02`. Usa `docker build` y `docker push`.

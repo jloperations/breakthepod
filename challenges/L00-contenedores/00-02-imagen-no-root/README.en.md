@@ -12,4 +12,4 @@ Security reviewed the Dockerfile for this challenge and rejected it: the contain
 - Push it to the local registry (`localhost:5001`).
 
 ## Where to work
-The Dockerfile is in `~/.k8slab/work/00-02`. Use `docker build` and `docker push`.
+The Dockerfile is in `~/.btp/work/00-02`. Use `docker build` and `docker push`.

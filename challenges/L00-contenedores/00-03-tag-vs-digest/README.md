@@ -15,4 +15,4 @@ El equipo de release quiere garantizar que el pod ejecute siempre exactamente la
 > Ojo: la imagen es un `busybox` sin proceso propio; si no le das un comando, arranca y termina al instante. Pásale `sleep 3600` para que siga vivo.
 
 ## Dónde trabajar
-Con `kubectl -n c0003 …`. El digest está guardado en `~/.k8slab/work/00-03/digest`; también lo da `crane digest localhost:5001/lab/app:1`. Recuerda: la imagen por digest se escribe `repositorio@sha256:…`, y debe ser un **Pod**, no un Deployment.
+Con `kubectl -n c0003 …`. El digest está guardado en `~/.btp/work/00-03/digest`; también lo da `crane digest localhost:5001/lab/app:1`. Recuerda: la imagen por digest se escribe `repositorio@sha256:…`, y debe ser un **Pod**, no un Deployment.

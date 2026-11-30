@@ -1,11 +1,11 @@
-# k8slab on Windows: sets up WSL2 + Ubuntu and runs install.sh inside it.
+# BreakThePod on Windows: sets up WSL2 + Ubuntu and runs install.sh inside it.
 #   powershell -ExecutionPolicy Bypass -File .\install.ps1          install
 #   powershell -ExecutionPolicy Bypass -File .\install.ps1 -Check   diagnose only
 # ASCII only on purpose: Windows PowerShell 5.1 misreads UTF-8 without BOM.
 param([switch]$Check)
 
 $distro = 'Ubuntu-24.04'
-$repo = 'https://github.com/jloperations/k8slab-free.git'
+$repo = 'https://github.com/jloperations/breakthepod-free.git'
 function Die($msg) { Write-Host "x $msg" -ForegroundColor Red; exit 1 }
 
 if ([Environment]::OSVersion.Version.Build -lt 19041) { Die 'Windows 10 2004 (build 19041) or later is required.' }
@@ -29,11 +29,11 @@ if (-not $Check) { wsl.exe --update *> $null }   # recent kernel: the cluster ne
 $mode = ''
 if ($Check) { $mode = '--check' }
 $ref = ''
-if ($env:K8SLAB_BRANCH) { $ref = "-b $env:K8SLAB_BRANCH" }   # to test a branch
-$cmd = "cd ~ && { [ -d k8slab-free ] || git clone $ref $repo; } && cd k8slab-free && { git pull -q --ff-only || true; } && ./install.sh $mode"
+if ($env:BTP_BRANCH) { $ref = "-b $env:BTP_BRANCH" }   # to test a branch
+$cmd = "cd ~ && { [ -d breakthepod-free ] || git clone $ref $repo; } && cd breakthepod-free && { git pull -q --ff-only || true; } && ./install.sh $mode"
 wsl.exe -d $distro --exec bash -lc $cmd
 if ($LASTEXITCODE -ne 0) { Die 'Installation failed inside Ubuntu (see the message above).' }
 
 Write-Host "`nOpen '$distro' from the Start menu and run:"
-Write-Host '  source ~/k8slab-free/.venv/bin/activate'
-Write-Host '  k8slab list'
+Write-Host '  source ~/breakthepod-free/.venv/bin/activate'
+Write-Host '  btp list'

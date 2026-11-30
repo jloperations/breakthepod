@@ -1,10 +1,10 @@
 """Insignias sin clúster: se ganan con el progreso, se anuncian una vez y no se pierden."""
 import os, sys, tempfile, time
 from pathlib import Path
-os.environ["K8SLAB_HOME"] = tempfile.mkdtemp()   # no tocar el progreso real
+os.environ["BTP_HOME"] = tempfile.mkdtemp()   # no tocar el progreso real
 R = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(R / "cli")]
-from k8slab import badges as B, engine as E
+from btp import badges as B, engine as E
 
 
 def done(cid, seconds, hints=0):

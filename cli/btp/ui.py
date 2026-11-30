@@ -73,7 +73,7 @@ def _run(args):
            "PYTHONPATH": os.pathsep.join(filter(None, [str(PAGE.parents[1]), 
                                                        os.environ.get("PYTHONPATH")]))}
     try:
-        p = subprocess.Popen([sys.executable, "-m", "k8slab.main", *args], stdout=subprocess.PIPE,
+        p = subprocess.Popen([sys.executable, "-m", "btp.main", *args], stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, errors="replace", env=env)
         for line in p.stdout:
             job["output"] += line
@@ -88,7 +88,7 @@ def launch(args):
     with lock:
         if job["code"] is None:
             return False
-        job.update(cmd="k8slab " + " ".join(args), output="", code=None, started=time.time())
+        job.update(cmd="btp " + " ".join(args), output="", code=None, started=time.time())
     threading.Thread(target=_run, args=(args,), daemon=True).start()
     return True
 
@@ -133,7 +133,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local():
             return
-        if not self.headers.get("X-K8slab"):   # otra web no puede ponerla sin preflight, que no atendemos
+        if not self.headers.get("X-Btp"):   # otra web no puede ponerla sin preflight, que no atendemos
             return self._send(403, {"error": tr("falta cabecera", "missing header")})
         if self.path == "/api/stop":
             if job["code"] is None:
@@ -142,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
             return threading.Thread(target=self.server.shutdown).start()
         if self.path in ("/api/lang/es", "/api/lang/en"):
             E.kv_set("lang", self.path[-2:])
-            os.environ.pop("K8SLAB_LANG", None)   # lo elegido en el panel manda
+            os.environ.pop("BTP_LANG", None)   # lo elegido en el panel manda
             return self._send(200, {"ok": True})
         if self.path != "/api/run":
             return self._send(404, {"error": tr("no existe", "not found")})
@@ -163,10 +163,10 @@ def make_server(port=PORT):
 
 
 def _request(port, method, path):
-    """(código, JSON) del servidor local, o None si no hay nadie o no es un k8slab ui."""
+    """(código, JSON) del servidor local, o None si no hay nadie o no es un btp ui."""
     c = HTTPConnection("127.0.0.1", port, timeout=3)
     try:
-        c.request(method, path, headers={"X-K8slab": "1"})
+        c.request(method, path, headers={"X-Btp": "1"})
         r = c.getresponse()
         return r.status, json.loads(r.read())
     except (OSError, ValueError):
@@ -185,7 +185,7 @@ def start_background(port=PORT):
     E.HOME.mkdir(parents=True, exist_ok=True)
     log = E.HOME / "ui.log"
     with log.open("w") as out:
-        p = subprocess.Popen([sys.executable, "-m", "k8slab.main", "ui", "--foreground", "--no-browser",
+        p = subprocess.Popen([sys.executable, "-m", "btp.main", "ui", "--foreground", "--no-browser",
                               "--port", str(port)], stdin=subprocess.DEVNULL, stdout=out, stderr=out,
                              start_new_session=True)   # sobrevive a Ctrl-C y al cierre de la shell
     for _ in range(100):

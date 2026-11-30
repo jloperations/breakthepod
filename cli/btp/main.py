@@ -9,7 +9,7 @@ from . import badges as B
 from . import engine as E
 from .engine import tr
 
-app = typer.Typer(help=tr("k8slab — laboratorio gamificado de Kubernetes", "k8slab — gamified Kubernetes lab"), no_args_is_help=True)
+app = typer.Typer(help=tr("BreakThePod — laboratorio gamificado de Kubernetes", "BreakThePod — gamified Kubernetes lab"), no_args_is_help=True)
 con = Console()
 
 
@@ -25,8 +25,8 @@ def _open(url):
 def _id(cid):
     cid = cid or E.kv_get("active")
     if not cid:
-        con.print(tr("[red]Indica el ID del reto o inicia uno con `k8slab start <id>`.[/]",
-                     "[red]Pass a challenge ID or start one with `k8slab start <id>`.[/]"))
+        con.print(tr("[red]Indica el ID del reto o inicia uno con `btp start <id>`.[/]",
+                     "[red]Pass a challenge ID or start one with `btp start <id>`.[/]"))
         raise typer.Exit(1)
     return cid
 
@@ -60,8 +60,8 @@ def _prepare(c):
 
 def _show(c):
     con.print(Markdown(c.text("README")))
-    con.print(tr(f"\n[dim]Tiempo estimado: {c['estimated_minutes']} min · {c['xp']} XP · `k8slab check` al terminar[/]",
-                 f"\n[dim]Estimated time: {c['estimated_minutes']} min · {c['xp']} XP · run `k8slab check` when done[/]"))
+    con.print(tr(f"\n[dim]Tiempo estimado: {c['estimated_minutes']} min · {c['xp']} XP · `btp check` al terminar[/]",
+                 f"\n[dim]Estimated time: {c['estimated_minutes']} min · {c['xp']} XP · run `btp check` when done[/]"))
 
 
 def _announce():
@@ -73,8 +73,8 @@ def _chal(cid):
     try:
         return E.get(cid)
     except KeyError:
-        con.print(tr(f"[red]Reto {cid} no existe[/] (usa `k8slab list`)",
-                     f"[red]Challenge {cid} does not exist[/] (see `k8slab list`)"))
+        con.print(tr(f"[red]Reto {cid} no existe[/] (usa `btp list`)",
+                     f"[red]Challenge {cid} does not exist[/] (see `btp list`)"))
         raise typer.Exit(1)
 
 
@@ -105,7 +105,7 @@ def status():
     if active:
         con.print(tr("Reto activo", "Active challenge") + f": [cyan]{active}[/]")
     if E.kv_get("paused"):
-        con.print(tr("[yellow]Lab en pausa (`k8slab resume`)[/]", "[yellow]Lab paused (`k8slab resume`)[/]"))
+        con.print(tr("[yellow]Lab en pausa (`btp resume`)[/]", "[yellow]Lab paused (`btp resume`)[/]"))
 
 
 @app.command("list", help=tr("Lista retos.", "List challenges."))
@@ -138,9 +138,9 @@ def start(cid: str):
         E.kv_set("active", cid)
         _show(c)
         con.print(tr(f"\n[yellow]El entorno de {cid} ya está creado: no lo recreo (conservas tu trabajo, pistas y tiempo).[/]\n"
-                     f"[dim]Si quieres empezar de cero: `k8slab restart {cid}`.[/]",
+                     f"[dim]Si quieres empezar de cero: `btp restart {cid}`.[/]",
                      f"\n[yellow]The environment for {cid} already exists: not recreating it (your work, hints and time are kept).[/]\n"
-                     f"[dim]To start from scratch: `k8slab restart {cid}`.[/]"))
+                     f"[dim]To start from scratch: `btp restart {cid}`.[/]"))
         return
     _prepare(c)
     E.start(cid)
@@ -208,7 +208,7 @@ def hint(cid: str = typer.Argument(None)):
     r = E.row(cid) or {"hints": 0}
     hints = c.hints()
     if r["hints"] >= len(hints):
-        con.print(tr("[yellow]No quedan pistas. Usa `k8slab solution`.[/]", "[yellow]No hints left. Use `k8slab solution`.[/]"))
+        con.print(tr("[yellow]No quedan pistas. Usa `btp solution`.[/]", "[yellow]No hints left. Use `btp solution`.[/]"))
         raise typer.Exit()
     if not E.row(cid):
         E.start(cid)
@@ -252,7 +252,7 @@ def pause():
         con.print(tr("[red]No hay clúster[/]", "[red]No cluster[/]")); raise typer.Exit(1)
     subprocess.run(["docker", "stop", *ns], stdout=subprocess.DEVNULL, check=True)
     E.kv_set("paused", str(time.time()))
-    con.print(tr("⏸  Lab en pausa. `k8slab resume` para retomar.", "⏸  Lab paused. `k8slab resume` to continue."))
+    con.print(tr("⏸  Lab en pausa. `btp resume` para retomar.", "⏸  Lab paused. `btp resume` to continue."))
 
 
 def _wait_nodes(timeout=300):
@@ -281,7 +281,7 @@ def resume(rebuild: bool = typer.Option(False, "--rebuild", help=tr("Recrea el c
             _mark(active)
     else:
         subprocess.run(["docker", "start", *E.nodes()], stdout=subprocess.DEVNULL, check=True)
-        subprocess.run(["docker", "start", "k8slab-registry"], stdout=subprocess.DEVNULL, check=False)
+        subprocess.run(["docker", "start", "btp-registry"], stdout=subprocess.DEVNULL, check=False)
         _wait_nodes()
     p = E.kv_get("paused")
     active = E.kv_get("active")
@@ -310,7 +310,7 @@ def ui(port: int = typer.Option(9095, "--port"), browser: bool = typer.Option(Tr
             con.print(tr(f"[red]No se puede abrir el puerto {port}: {e.strerror}. Prueba --port.[/]",
                          f"[red]Cannot open port {port}: {e.strerror}. Try --port.[/]"))
             raise typer.Exit(1)
-        con.print(tr(f"k8slab UI en {url} (Ctrl-C para salir)", f"k8slab UI at {url} (Ctrl-C to quit)"))
+        con.print(tr(f"BreakThePod UI en {url} (Ctrl-C para salir)", f"BreakThePod UI at {url} (Ctrl-C to quit)"))
         if browser:
             _open(url)
         try:
@@ -325,8 +325,8 @@ def ui(port: int = typer.Option(9095, "--port"), browser: bool = typer.Option(Tr
         if error:
             con.print(tr(f"[red]No se pudo arrancar: {error}[/]", f"[red]Could not start: {error}[/]"))
             raise typer.Exit(1)
-        con.print(tr(f"k8slab UI en [bold]{url}[/] (segundo plano; `k8slab ui --stop` para pararlo)",
-                     f"k8slab UI at [bold]{url}[/] (background; `k8slab ui --stop` to stop it)"))
+        con.print(tr(f"BreakThePod UI en [bold]{url}[/] (segundo plano; `btp ui --stop` para pararlo)",
+                     f"BreakThePod UI at [bold]{url}[/] (background; `btp ui --stop` to stop it)"))
     if browser:
         _open(url)
 

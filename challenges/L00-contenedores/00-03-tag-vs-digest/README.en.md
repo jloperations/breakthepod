@@ -15,4 +15,4 @@ The release team wants to guarantee the pod always runs exactly the same image, 
 > Note: the image is a `busybox` with no process of its own; without a command it starts and exits immediately. Pass it `sleep 3600` to keep it alive.
 
 ## Where to work
-With `kubectl -n c0003 …`. The digest is saved in `~/.k8slab/work/00-03/digest`; `crane digest localhost:5001/lab/app:1` also gives it. Remember: an image by digest is written `repository@sha256:…`, and it must be a **Pod**, not a Deployment.
+With `kubectl -n c0003 …`. The digest is saved in `~/.btp/work/00-03/digest`; `crane digest localhost:5001/lab/app:1` also gives it. Remember: an image by digest is written `repository@sha256:…`, and it must be a **Pod**, not a Deployment.

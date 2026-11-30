@@ -12,4 +12,4 @@ Para compilar un programa en Go necesitas la toolchain completa (cientos de MB),
 - Que siga imprimiendo `hola desde go`.
 
 ## Dónde trabajar
-El Dockerfile y el código están en `~/.k8slab/work/00-06`.
+El Dockerfile y el código están en `~/.btp/work/00-06`.

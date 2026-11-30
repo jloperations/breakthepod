@@ -8,7 +8,7 @@ You work every day in namespace `dev` and you are sick of typing `-n dev`.
 
 ## What you need to achieve
 - A context named `lab-dev`.
-- Pointing to cluster `kind-k8slab` and using user `kind-k8slab`.
+- Pointing to cluster `kind-btp` and using user `kind-btp`.
 - With default namespace `dev`.
 - **Without changing the current context** (do not use `use-context`).
 

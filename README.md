@@ -1,31 +1,40 @@
-# k8slab
+# BreakThePod
 
 [English](README.en.md)
 
-Retos de Kubernetes para hacer en tu Mac o en Windows. `k8slab start` te deja un problema montado en un
-clúster local, lo resuelves con `kubectl` o `docker` y `k8slab check` te dice si está bien.
+Retos de Kubernetes para hacer en tu Mac o en Windows. `btp start` te deja un problema montado en un
+clúster local, lo resuelves con `kubectl` o `docker` y `btp check` te dice si está bien.
 
 Son 40 retos: contenedores, arquitectura, workloads, configuración y red. En 11 hay algo roto
 y te toca averiguar qué.
 
 Ojo: todavía no he probado la instalación en un Mac limpio. Si te falla, abre un issue.
 
+## Si venías de k8slab
+
+Es el mismo proyecto con otro nombre; el comando ahora es `btp`. Tu progreso se copia solo la primera
+vez. Antes de instalar, borra el clúster antiguo, que usa el mismo puerto:
+
+```bash
+kind delete cluster --name k8slab; docker rm -f k8slab-registry
+```
+
 ## Instalación en Mac
 
 Necesitas un Mac con Apple Silicon, 8 GB de RAM (mejor 16) y unos 20 GB libres.
 
 ```bash
-git clone https://github.com/jloperations/k8slab-free.git
-cd k8slab-free
+git clone https://github.com/jloperations/breakthepod-free.git
+cd breakthepod-free
 ./install.sh --check   # mira qué te falta, sin tocar nada
 ./install.sh
 source .venv/bin/activate
 ```
 
 Antes de lanzarlo, que sepas lo que hace: instala con Homebrew lo que falte (OrbStack, kind,
-kubectl, helm, cilium-cli, kubeseal y Python), crea un clúster `k8slab` de 4 nodos y un registry
-en `localhost:5001`, y deja tu `kubectl` apuntando a `kind-k8slab`. El progreso se guarda en
-`~/.k8slab`. OrbStack tiene su propia licencia, mírala si es el equipo del trabajo.
+kubectl, helm, cilium-cli, kubeseal y Python), crea un clúster `btp` de 4 nodos y un registry
+en `localhost:5001`, y deja tu `kubectl` apuntando a `kind-btp`. El progreso se guarda en
+`~/.btp`. OrbStack tiene su propia licencia, mírala si es el equipo del trabajo.
 
 ## Instalación en Windows
 
@@ -36,7 +45,7 @@ Necesitas Windows 10 2004 o posterior (o Windows 11), la virtualización activad
 de RAM recomendados y unos 20 GB libres. En PowerShell, como administrador la primera vez:
 
 ```powershell
-iwr https://raw.githubusercontent.com/jloperations/k8slab-free/main/install.ps1 -OutFile install.ps1
+iwr https://raw.githubusercontent.com/jloperations/breakthepod-free/main/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -47,14 +56,14 @@ usas Docker Desktop con la integración WSL activada, usa ese. Con `-Check` solo
 Todo se usa desde la terminal de **Ubuntu**, no desde PowerShell:
 
 ```bash
-source ~/k8slab-free/.venv/bin/activate
-k8slab list
+source ~/breakthepod-free/.venv/bin/activate
+btp list
 ```
 
 Si cierras todas las terminales de Ubuntu, Windows apaga WSL y el clúster se para. Al volver,
-ejecuta `k8slab resume`.
+ejecuta `btp resume`.
 
-Tus ficheros de trabajo están dentro de Ubuntu (`~/.k8slab/work`); `explorer.exe .` abre la carpeta
+Tus ficheros de trabajo están dentro de Ubuntu (`~/.btp/work`); `explorer.exe .` abre la carpeta
 actual en Windows. Si ya tienes WSL con Ubuntu 24.04, o usas Ubuntu directamente, basta con clonar
 el repo en tu carpeta personal y ejecutar `./install.sh`.
 
@@ -69,24 +78,24 @@ memory=8GB
 ## Cómo se usa
 
 ```bash
-k8slab list
-k8slab start 00-01
-k8slab check
+btp list
+btp start 00-01
+btp check
 ```
 
-Si te atascas, `k8slab hint` da una pista (resta 5 XP) y `k8slab hint-ai` te hace preguntas
+Si te atascas, `btp hint` da una pista (resta 5 XP) y `btp hint-ai` te hace preguntas
 sobre lo que ve en el clúster (son reglas fijas, no hay ningún modelo detrás). Con
-`k8slab solution --force` ves la solución.
+`btp solution --force` ves la solución.
 
 También hay `show` (releer el enunciado), `restart` (empezar el reto de cero, se pierde lo que
 llevaras), `reset`, `pause`, `resume`, `status`, `badges`, `review <ruta>` para revisar tus
-manifiestos y `ui`, un panel web en http://localhost:9095. `k8slab --help` los explica.
+manifiestos y `ui`, un panel web en http://localhost:9095. `btp --help` los explica.
 
 Cada nivel se abre al completar 6 de los 8 retos del anterior.
 
 ## Idioma
 
-`k8slab lang en` pasa los retos, la CLI y el panel a inglés; `k8slab lang es` vuelve al español.
+`btp lang en` pasa los retos, la CLI y el panel a inglés; `btp lang es` vuelve al español.
 En el panel hay también un selector.
 
 ## Qué no es
@@ -101,10 +110,10 @@ WSL2, y en Mac Intel no lo he probado.
 El check dice que no existe algo que tú estás viendo: casi seguro lo has creado en otro clúster.
 
 ```bash
-kubectl config use-context kind-k8slab
+kubectl config use-context kind-btp
 ```
 
-`command not found: k8slab`: falta `source .venv/bin/activate`.
+`command not found: btp`: falta `source .venv/bin/activate`.
 
 Docker no responde: en Mac, abre OrbStack; en Ubuntu/WSL, `sudo systemctl start docker`.
 
@@ -112,16 +121,16 @@ Docker no responde: en Mac, abre OrbStack; en Ubuntu/WSL, `sudo systemctl start 
 de Ubuntu.
 
 Pods en `Pending` sin motivo: te has quedado sin memoria. Limpia retos viejos con
-`k8slab reset <id>` o sube la memoria en OrbStack.
+`btp reset <id>` o sube la memoria en OrbStack.
 
 Para empezar con un clúster nuevo, `make down` y `make up`.
 
 ## Desinstalar
 
 ```bash
-k8slab reset --all
+btp reset --all
 make down
-rm -rf ~/.k8slab   # esto borra tu progreso
+rm -rf ~/.btp   # esto borra tu progreso
 ```
 
 Lo instalado con Homebrew (o en Ubuntu) se queda.

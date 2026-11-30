@@ -1,11 +1,12 @@
 """Motor: carga retos, ejecuta setup/check/solution, persiste progreso."""
-import importlib.util, os, sqlite3, subprocess, time
+import importlib.util, os, shutil, sqlite3, subprocess, time
 from pathlib import Path
 import yaml
 
-ROOT = Path(os.environ.get("K8SLAB_ROOT") or Path(__file__).resolve().parents[2])
-HOME = Path(os.environ.get("K8SLAB_HOME") or Path.home() / ".k8slab")
-CLUSTER = "k8slab"
+ROOT = Path(os.environ.get("BTP_ROOT") or Path(__file__).resolve().parents[2])
+HOME = Path(os.environ.get("BTP_HOME") or Path.home() / ".btp")
+CLUSTER = "btp"
+OLD_HOME = ".k8" + "slab"
 CONTEXT = f"kind-{CLUSTER}"
 PROTECTED_NS = {"shoplab", "monitoring", "kube-system", "kube-public", "kube-node-lease", "default", "metallb-system", "cert-manager", "keda", "kyverno", "cnpg-system"}
 HINT_PENALTY = 5
@@ -42,7 +43,7 @@ class Challenge:
         cmd = ["bash", str(s)] if s.suffix == ".sh" else ["python3", str(s)]
         work = HOME / "work" / self.id
         work.mkdir(parents=True, exist_ok=True)
-        env = {**os.environ, "KUBECONFIG_CONTEXT": CONTEXT, "WORK": str(work), "K8SLAB_ROOT": str(ROOT)}
+        env = {**os.environ, "KUBECONFIG_CONTEXT": CONTEXT, "WORK": str(work), "BTP_ROOT": str(ROOT)}
         return subprocess.run(cmd, cwd=self.path, env=env, check=check).returncode
 
     def check(self):
@@ -84,7 +85,15 @@ def get(cid):
 
 
 # ---------- estado (fuera del clúster) ----------
+def migrate(old, new):
+    """Copia el progreso de cuando el proyecto se llamaba de otra forma."""
+    if (old / "state.db").exists() and not new.exists():
+        shutil.copytree(old, new)
+
+
 def db():
+    if not os.environ.get("BTP_HOME"):
+        migrate(Path.home() / OLD_HOME, HOME)
     HOME.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(HOME / "state.db")
     con.executescript("""
@@ -154,7 +163,7 @@ def level_for_xp(xp):
 
 # ---------- idioma ----------
 def lang():
-    v = os.environ.get("K8SLAB_LANG") or kv_get("lang")
+    v = os.environ.get("BTP_LANG") or kv_get("lang")
     return v if v in LANGS else "es"
 
 

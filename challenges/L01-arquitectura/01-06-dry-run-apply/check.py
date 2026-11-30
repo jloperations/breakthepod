@@ -1,11 +1,11 @@
-from k8slab.engine import tr
+from btp.engine import tr
 
 
 def check(k):
     r = []
     t = lambda c, m: r.append((bool(c), m))
     import os
-    p = os.path.expanduser(os.environ.get("K8SLAB_HOME", "~/.k8slab")) + "/work/01-06/web.yaml"
+    p = os.path.expanduser(os.environ.get("BTP_HOME", "~/.btp")) + "/work/01-06/web.yaml"
     t(os.path.exists(p), tr("Existe `web.yaml`", "`web.yaml` exists"))
     d = k.get("c0106", "deploy", "web")
     t(d, tr("Existe el deployment `web`", "Deployment `web` exists"))

@@ -7,7 +7,7 @@ Escribir YAML a mano es lento. `kubectl create … --dry-run=client -o yaml` **g
 Quieres un Deployment guardado en un fichero, revisable, antes de tocar el clúster.
 
 ## Qué tienes que conseguir
-- Un fichero `~/.k8slab/work/01-06/web.yaml` con un Deployment `web`: imagen `nginx:1.27-alpine`, **3 réplicas**, namespace `c0106`.
+- Un fichero `~/.btp/work/01-06/web.yaml` con un Deployment `web`: imagen `nginx:1.27-alpine`, **3 réplicas**, namespace `c0106`.
 - El fichero generado con `--dry-run`, no escrito a mano desde cero.
 - El deployment creado en el clúster con `kubectl apply -f`.
 

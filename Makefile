@@ -8,6 +8,7 @@ down:
 	./scripts/down.sh
 test-units:
 	$(PY) tests/test_ui.py
+	$(PY) tests/test_migrate.py
 	$(PY) tests/test_badges.py
 	$(PY) tests/test_i18n.py
 	$(PY) tests/test_i18n_content.py

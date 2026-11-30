@@ -2,7 +2,7 @@
 name: linux
 on:
   push:
-    branches: [windows-wsl]
+    branches: [breakthepod]
     paths-ignore: ['.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
