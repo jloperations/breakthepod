@@ -24,8 +24,8 @@ kind delete cluster --name k8slab; docker rm -f k8slab-registry
 Necesitas un Mac con Apple Silicon, 8 GB de RAM (mejor 16) y unos 20 GB libres.
 
 ```bash
-git clone https://github.com/jloperations/breakthepod-free.git
-cd breakthepod-free
+git clone https://github.com/jloperations/breakthepod.git
+cd breakthepod
 ./install.sh --check   # mira qué te falta, sin tocar nada
 ./install.sh
 source .venv/bin/activate
@@ -45,7 +45,7 @@ Necesitas Windows 10 2004 o posterior (o Windows 11), la virtualización activad
 de RAM recomendados y unos 20 GB libres. En PowerShell, como administrador la primera vez:
 
 ```powershell
-iwr https://raw.githubusercontent.com/jloperations/breakthepod-free/main/install.ps1 -OutFile install.ps1
+iwr https://raw.githubusercontent.com/jloperations/breakthepod/main/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
@@ -56,7 +56,7 @@ usas Docker Desktop con la integración WSL activada, usa ese. Con `-Check` solo
 Todo se usa desde la terminal de **Ubuntu**, no desde PowerShell:
 
 ```bash
-source ~/breakthepod-free/.venv/bin/activate
+source ~/breakthepod/.venv/bin/activate
 btp list
 ```
 

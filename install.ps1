@@ -5,7 +5,7 @@
 param([switch]$Check)
 
 $distro = 'Ubuntu-24.04'
-$repo = 'https://github.com/jloperations/breakthepod-free.git'
+$repo = 'https://github.com/jloperations/breakthepod.git'
 function Die($msg) { Write-Host "x $msg" -ForegroundColor Red; exit 1 }
 
 if ([Environment]::OSVersion.Version.Build -lt 19041) { Die 'Windows 10 2004 (build 19041) or later is required.' }
@@ -30,10 +30,10 @@ $mode = ''
 if ($Check) { $mode = '--check' }
 $ref = ''
 if ($env:BTP_BRANCH) { $ref = "-b $env:BTP_BRANCH" }   # to test a branch
-$cmd = "cd ~ && { [ -d breakthepod-free ] || git clone $ref $repo; } && cd breakthepod-free && { git pull -q --ff-only || true; } && ./install.sh $mode"
+$cmd = "cd ~ && { [ -d breakthepod ] || git clone $ref $repo; } && cd breakthepod && { git pull -q --ff-only || true; } && ./install.sh $mode"
 wsl.exe -d $distro --exec bash -lc $cmd
 if ($LASTEXITCODE -ne 0) { Die 'Installation failed inside Ubuntu (see the message above).' }
 
 Write-Host "`nOpen '$distro' from the Start menu and run:"
-Write-Host '  source ~/breakthepod-free/.venv/bin/activate'
+Write-Host '  source ~/breakthepod/.venv/bin/activate'
 Write-Host '  btp list'

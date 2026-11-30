@@ -54,14 +54,14 @@ jobs:
           I
           I
           W 'docker version --format ''{{.Server.Version}}'' && docker info --format ''{{.Driver}} {{.DriverStatus}}'''
-          W 'cd breakthepod-free && make test-units'
+          W 'cd breakthepod && make test-units'
           W 'command -v explorer.exe'
-          W 'cd breakthepod-free && .venv/bin/btp ui --no-browser'
+          W 'cd breakthepod && .venv/bin/btp ui --no-browser'
           curl.exe -fsS -m 20 http://localhost:9095/api/state -o state.json
           if ($LASTEXITCODE) { throw 'el panel no responde desde Windows' }
           if (-not (Select-String -Path state.json -Pattern '"cluster": "activo"')) { Get-Content state.json; throw 'el panel no ve el cluster' }
-          W 'cd breakthepod-free && .venv/bin/btp ui --stop'
-          W 'cd breakthepod-free && make test-challenges'
+          W 'cd breakthepod && .venv/bin/btp ui --stop'
+          W 'cd breakthepod && make test-challenges'
       - name: Apagar WSL (como un reinicio) y retomar
         run: |
           function W($c) { wsl.exe -d $env:D --cd '~' --exec bash -lc $c; if ($LASTEXITCODE) { throw "fallo: $c" } }
@@ -69,9 +69,9 @@ jobs:
           $keep = Start-Process wsl.exe -ArgumentList '-d', $env:D, '--exec', 'sleep', 'infinity' -PassThru -WindowStyle Hidden
           Start-Sleep 30
           W 'docker ps -a --format ''{{.Names}} {{.Status}}'''
-          W 'cd breakthepod-free && .venv/bin/btp resume'
+          W 'cd breakthepod && .venv/bin/btp resume'
           W 'kubectl get nodes && kubectl get pods -A'
-          W 'cd breakthepod-free && .venv/bin/python tests/run_challenges.py 00-03 01-02 04-01 04-05'
+          W 'cd breakthepod && .venv/bin/python tests/run_challenges.py 00-03 01-02 04-01 04-05'
       - name: Diagnóstico si algo falla
         if: failure()
         run: |
