@@ -1,7 +1,7 @@
 set -e
 K="kubectl --context $KUBECONFIG_CONTEXT"
 mkdir -p $WORK; rm -f $WORK/.dockerignore
-head -c 52428800 /dev/zero > $WORK/big.bin
+head -c 52428800 /dev/urandom > $WORK/big.bin   # aleatorio: los ceros se comprimen y Docker puede informar del tamaño comprimido
 echo hola > $WORK/app.txt
 cat > $WORK/Dockerfile <<'EOF'
 FROM alpine:3.21

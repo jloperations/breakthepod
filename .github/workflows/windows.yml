@@ -53,6 +53,7 @@ jobs:
           I -Check
           I
           I
+          W 'docker version --format ''{{.Server.Version}}'' && docker info --format ''{{.Driver}} {{.DriverStatus}}'''
           W 'cd k8slab-free && make test-units'
           W 'command -v explorer.exe'
           W 'cd k8slab-free && .venv/bin/k8slab ui --no-browser'
