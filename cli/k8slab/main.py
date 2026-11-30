@@ -1,4 +1,4 @@
-import subprocess, time
+import platform, shutil, subprocess, time
 from pathlib import Path
 import typer
 from rich.console import Console
@@ -11,6 +11,15 @@ from .engine import tr
 
 app = typer.Typer(help=tr("k8slab — laboratorio gamificado de Kubernetes", "k8slab — gamified Kubernetes lab"), no_args_is_help=True)
 con = Console()
+
+
+def _open(url):
+    """En WSL no hay navegador Linux: se abre el de Windows."""
+    if "microsoft" in platform.uname().release.lower() and shutil.which("explorer.exe"):
+        subprocess.run(["explorer.exe", url], check=False)   # devuelve 1 aunque vaya bien
+    else:
+        import webbrowser
+        webbrowser.open(url)
 
 
 def _id(cid):
@@ -288,7 +297,6 @@ def resume(rebuild: bool = typer.Option(False, "--rebuild", help=tr("Recrea el c
 def ui(port: int = typer.Option(9095, "--port"), browser: bool = typer.Option(True, "--browser/--no-browser"),
        stop: bool = typer.Option(False, "--stop", help=tr("Para el dashboard", "Stop the dashboard")),
        foreground: bool = typer.Option(False, "--foreground", help=tr("No lo deja en segundo plano (Ctrl-C para salir)", "Do not run in background (Ctrl-C to quit)"))):
-    import webbrowser
     from . import ui as web
     url = f"http://localhost:{port}"
     if stop:
@@ -304,7 +312,7 @@ def ui(port: int = typer.Option(9095, "--port"), browser: bool = typer.Option(Tr
             raise typer.Exit(1)
         con.print(tr(f"k8slab UI en {url} (Ctrl-C para salir)", f"k8slab UI at {url} (Ctrl-C to quit)"))
         if browser:
-            webbrowser.open(url)
+            _open(url)
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
@@ -320,7 +328,7 @@ def ui(port: int = typer.Option(9095, "--port"), browser: bool = typer.Option(Tr
         con.print(tr(f"k8slab UI en [bold]{url}[/] (segundo plano; `k8slab ui --stop` para pararlo)",
                      f"k8slab UI at [bold]{url}[/] (background; `k8slab ui --stop` to stop it)"))
     if browser:
-        webbrowser.open(url)
+        _open(url)
 
 
 # ---------- review ----------

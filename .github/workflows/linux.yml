@@ -1,0 +1,35 @@
+# Instalación desde cero y los 40 retos en Ubuntu amd64 (lo que corre dentro de WSL2)
+name: linux
+on:
+  push:
+    branches: [windows-wsl]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quitar lo que el runner ya trae, para probar la instalación de verdad
+        run: |
+          sudo rm -f /usr/local/bin/kind /usr/local/bin/kubectl /usr/bin/kubectl /usr/local/bin/helm /usr/bin/helm /usr/local/bin/kubeseal
+          pkgs=$(dpkg-query -W -f '${Package}\n' 'moby-*' 'docker*' 'containerd*' 2>/dev/null | grep -v '^$' || true)
+          [ -z "$pkgs" ] || sudo apt-get purge -y -qq $pkgs || true
+          sudo rm -f /usr/bin/docker /usr/local/bin/docker
+      - name: Instalar
+        run: ./install.sh
+      - name: Repetir la instalación (debe ser idempotente)
+        run: ./install.sh
+      - name: Tests unitarios
+        run: make test-units
+      - name: Los 40 retos
+        run: make test-challenges
+      - name: Diagnóstico si algo falla
+        if: failure()
+        run: |
+          free -h; df -h /
+          kubectl get nodes -o wide || true
+          kubectl get pods -A || true
+          kubectl get events -A --sort-by=.lastTimestamp | tail -40 || true

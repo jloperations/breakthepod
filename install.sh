@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara un Mac para k8slab. Idempotente.
+# Prepara un Mac (o Ubuntu/WSL2) para k8slab. Idempotente.
 #   ./install.sh --check        solo diagnostica, no cambia nada
 #   ./install.sh                instala dependencias y levanta el clúster
 #   ./install.sh --no-cluster   instala dependencias sin levantar el clúster
@@ -13,7 +13,8 @@ warn() { printf '⚠ %s\n' "$*"; }
 die()  { printf '✘ %s\n' "$*" >&2; exit 1; }
 
 # --- equipo
-[ "$(uname -s)" = Darwin ] || die "Solo macOS."
+[ "$(uname -s)" != Linux ] || exec ./scripts/install-linux.sh "$MODE"
+[ "$(uname -s)" = Darwin ] || die "macOS o Linux. En Windows, usa install.ps1."
 if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = 1 ]; then   # fiable también bajo Rosetta
   ARCH=arm64; BREW=/opt/homebrew/bin/brew
 else

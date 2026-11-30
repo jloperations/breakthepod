@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 NAME=k8slab; REG=k8slab-registry; PORT=5001
 CILIUM=1.20.5; METALLB=0.16.2
 
-docker info >/dev/null 2>&1 || { echo "Docker/OrbStack no está en marcha (open -a OrbStack)"; exit 1; }
+docker info >/dev/null 2>&1 || { echo "Docker no está en marcha (Mac: open -a OrbStack · Linux/WSL: sudo systemctl start docker)"; exit 1; }
 
 # Registry local
 if ! docker inspect "$REG" >/dev/null 2>&1; then
@@ -34,12 +34,12 @@ helm repo add cilium https://helm.cilium.io >/dev/null 2>&1 || true
 helm repo add metallb https://metallb.github.io/metallb >/dev/null 2>&1 || true
 helm repo update >/dev/null
 helm upgrade --install cilium cilium/cilium --version "$CILIUM" -n kube-system \
-  -f cluster/cilium-values.yaml --wait --timeout 8m
+  -f cluster/cilium-values.yaml --wait --timeout 10m
 kubectl wait --for=condition=Ready nodes --all --timeout=300s
 
 # MetalLB (pool dentro de la red docker de kind)
 helm upgrade --install metallb metallb/metallb --version "$METALLB" \
-  -n metallb-system --create-namespace --wait --timeout 5m
+  -n metallb-system --create-namespace --wait --timeout 10m
 SUBNET=$(docker network inspect kind -f '{{range .IPAM.Config}}{{println .Subnet}}{{end}}' | grep -E '^[0-9]+\.' | head -1)
 PREFIX=$(echo "$SUBNET" | awk -F. '{print $1"."$2}')
 kubectl apply -f - <<YAML
