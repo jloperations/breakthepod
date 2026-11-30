@@ -3,6 +3,7 @@ name: linux
 on:
   push:
     branches: [windows-wsl]
+    paths-ignore: ['.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
   contents: read

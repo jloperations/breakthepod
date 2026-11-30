@@ -44,7 +44,8 @@ jobs:
         run: |
           function W($c) { wsl.exe -d $env:D --cd '~' --exec bash -lc $c; if ($LASTEXITCODE) { throw "fallo: $c" } }
           function I([switch]$Check) {
-            powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Check:$Check
+            $a = @(); if ($Check) { $a = @('-Check') }
+            powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 @a
             if ($LASTEXITCODE) { throw "install.ps1 salió $LASTEXITCODE" }
           }
           $keep = Start-Process wsl.exe -ArgumentList '-d', $env:D, '--exec', 'sleep', 'infinity' -PassThru -WindowStyle Hidden
