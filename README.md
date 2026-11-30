@@ -1,149 +1,134 @@
-# k8slab · edición gratuita
+# k8slab
 
-Laboratorio de Kubernetes que corre en tu Mac. Cada reto prepara (o rompe) algo en un clúster
-de verdad, tú lo resuelves con tus herramientas y `k8slab check` comprueba el resultado.
+[English](README.en.md)
 
-> **Estado:** proyecto recién publicado. La instalación en un Mac completamente limpio
-> todavía no está probada. Si falla, abre un issue.
+Retos de Kubernetes para hacer en tu Mac o en Windows. `k8slab start` te deja un problema montado en un
+clúster local, lo resuelves con `kubectl` o `docker` y `k8slab check` te dice si está bien.
 
-## Qué hace
+Son 40 retos: contenedores, arquitectura, workloads, configuración y red. En 11 hay algo roto
+y te toca averiguar qué.
 
-- **40 retos** en 5 niveles; 11 de ellos son de diagnóstico: algo está roto y hay que averiguar por qué.
-- **Corrección automática** contra el estado real del clúster o de Docker.
-- **3 pistas por reto** y solución explicada.
-- **XP, niveles e insignias.** Un nivel se desbloquea al superar al menos el 70 % del anterior (6 de 8).
-- **Panel web local** y CLI.
-- **Tutor de preguntas** (`hint-ai`) y **revisor de manifiestos** (`review`), basados en reglas:
-  no usan ningún modelo de IA ni envían tus datos fuera.
+Ojo: todavía no he probado la instalación en un Mac limpio. Si te falla, abre un issue.
 
-## Qué no hace
+## Instalación en Mac
 
-- **No es un curso.** No hay vídeos ni temario guiado: se aprende resolviendo.
-- **No es un simulador de examen** ni material oficial de CKA, CKAD o CKS. Sirve para practicar
-  parte de esos temarios, no para cubrirlos enteros.
-- **No incluye** almacenamiento, scheduling, salud, escalado, seguridad avanzada, empaquetado,
-  observabilidad, operación del clúster ni GitOps.
-- **No funciona en Windows ni Linux.** En Mac Intel no está probado.
-- **No sirve para producción.** Usa configuraciones pensadas solo para un laboratorio local.
-- **No usa la nube.** No necesitas cuenta de AWS, GCP o Azure.
-
-## Retos
-
-| Nivel | Tema | Practicas |
-|---|---|---|
-| 0 | Contenedores | límites de recursos, usuario no root, tags y digests, redes, multi-stage, registry, `crictl` |
-| 1 | Arquitectura | pods, labels, services, contextos, `jsonpath`, dry-run, errores de arranque |
-| 2 | Workloads | rolling update, rollback, StatefulSet, DaemonSet, Job, CronJob, init containers |
-| 3 | Configuración | ConfigMap, Secret, Downward API, volúmenes proyectados, Sealed Secrets |
-| 4 | Networking | NodePort, DNS, NetworkPolicy, Gateway API, certificados con cert-manager |
-
-## Requisitos
-
-- macOS con Apple Silicon
-- 8 GB de RAM como mínimo, 16 GB recomendados
-- 20 GB de disco libre
-- Conexión a internet (descarga imágenes y componentes)
-- Saber moverte por la terminal. Ayuda conocer lo básico de Docker.
-
-## Instalación
+Necesitas un Mac con Apple Silicon, 8 GB de RAM (mejor 16) y unos 20 GB libres.
 
 ```bash
 git clone https://github.com/jloperations/k8slab-free.git
 cd k8slab-free
-./install.sh --check   # solo diagnostica, no cambia nada
-./install.sh           # instala lo que falte y levanta el clúster
+./install.sh --check   # mira qué te falta, sin tocar nada
+./install.sh
 source .venv/bin/activate
 ```
 
-`./install.sh --no-cluster` instala las herramientas sin crear el clúster (después: `make up`).
+Antes de lanzarlo, que sepas lo que hace: instala con Homebrew lo que falte (OrbStack, kind,
+kubectl, helm, cilium-cli, kubeseal y Python), crea un clúster `k8slab` de 4 nodos y un registry
+en `localhost:5001`, y deja tu `kubectl` apuntando a `kind-k8slab`. El progreso se guarda en
+`~/.k8slab`. OrbStack tiene su propia licencia, mírala si es el equipo del trabajo.
 
-### Qué cambia en tu equipo
+## Instalación en Windows
 
-Léelo antes de ejecutarlo:
+Funciona sobre WSL2 (Linux dentro de Windows). Está probado de forma automática en Windows Server 2025
+con WSL2, **no en un PC con Windows 10 u 11**: si te falla, abre un issue.
 
-- Instala con Homebrew: OrbStack, `kind`, `kubectl`, `helm`, `cilium-cli`, `kubeseal` y Python.
-  Si no tienes Homebrew, pregunta antes de instalarlo.
-- Crea un clúster `kind` llamado `k8slab` (1 control-plane y 3 workers) con Cilium, MetalLB y
-  metrics-server, y un registry en `localhost:5001`.
-- **Cambia tu contexto activo de `kubectl` a `kind-k8slab`.** La solución del reto 01-04 crea
-  además un contexto `lab-dev`.
-- Crea `.venv/` en la carpeta del proyecto y guarda tu progreso en `~/.k8slab/`.
-- Algunos retos descargan componentes (Sealed Secrets, cert-manager) y crean contenedores Docker.
+Necesitas Windows 10 2004 o posterior (o Windows 11), la virtualización activada en la BIOS, 16 GB
+de RAM recomendados y unos 20 GB libres. En PowerShell, como administrador la primera vez:
 
-OrbStack tiene su propia licencia; revísala, sobre todo si es un equipo de trabajo.
-
-## Uso
-
-```bash
-k8slab list                 # retos y estado
-k8slab start 00-01          # prepara el reto y muestra el enunciado
-k8slab check                # corrige el reto activo
+```powershell
+iwr https://raw.githubusercontent.com/jloperations/k8slab-free/main/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-| Comando | Para qué |
-|---|---|
-| `k8slab show` | releer el enunciado sin tocar nada |
-| `k8slab hint` | siguiente pista (−5 XP) |
-| `k8slab hint-ai` | preguntas guía según el estado del clúster (no resta XP) |
-| `k8slab solution` | solución, tras las 3 pistas o con `--force` |
-| `k8slab restart` | rehacer el reto desde cero (**borra tu trabajo en él**) |
-| `k8slab reset` | limpiar los recursos del reto |
-| `k8slab status` / `k8slab badges` | progreso e insignias |
-| `k8slab pause` / `k8slab resume` | parar el clúster y retomarlo |
-| `k8slab review <ruta>` | revisar tus manifiestos |
-| `k8slab ui` / `k8slab ui --stop` | panel en http://localhost:9095 |
+Instala WSL2 con Ubuntu 24.04 si no lo tienes (puede pedir reinicio y crear un usuario; después
+vuelve a ejecutarlo), y dentro clona el repo e instala Docker, kind, kubectl, helm y kubeseal. Si ya
+usas Docker Desktop con la integración WSL activada, usa ese. Con `-Check` solo diagnostica.
 
-Se puede filtrar con `k8slab list --level 2` o `--cert CKAD`.
-
-## Problemas frecuentes
-
-**El check dice que algo no existe, pero yo lo veo.**
-Casi siempre lo has creado en otro clúster.
+Todo se usa desde la terminal de **Ubuntu**, no desde PowerShell:
 
 ```bash
-kubectl config current-context           # debe ser kind-k8slab
+source ~/k8slab-free/.venv/bin/activate
+k8slab list
+```
+
+Si cierras todas las terminales de Ubuntu, Windows apaga WSL y el clúster se para. Al volver,
+ejecuta `k8slab resume`.
+
+Tus ficheros de trabajo están dentro de Ubuntu (`~/.k8slab/work`); `explorer.exe .` abre la carpeta
+actual en Windows. Si ya tienes WSL con Ubuntu 24.04, o usas Ubuntu directamente, basta con clonar
+el repo en tu carpeta personal y ejecutar `./install.sh`.
+
+Con menos de 16 GB, WSL puede quedarse corto: crea `%UserProfile%\.wslconfig` con esto y ejecuta
+`wsl --shutdown`.
+
+```ini
+[wsl2]
+memory=8GB
+```
+
+## Cómo se usa
+
+```bash
+k8slab list
+k8slab start 00-01
+k8slab check
+```
+
+Si te atascas, `k8slab hint` da una pista (resta 5 XP) y `k8slab hint-ai` te hace preguntas
+sobre lo que ve en el clúster (son reglas fijas, no hay ningún modelo detrás). Con
+`k8slab solution --force` ves la solución.
+
+También hay `show` (releer el enunciado), `restart` (empezar el reto de cero, se pierde lo que
+llevaras), `reset`, `pause`, `resume`, `status`, `badges`, `review <ruta>` para revisar tus
+manifiestos y `ui`, un panel web en http://localhost:9095. `k8slab --help` los explica.
+
+Cada nivel se abre al completar 6 de los 8 retos del anterior.
+
+## Idioma
+
+`k8slab lang en` pasa los retos, la CLI y el panel a inglés; `k8slab lang es` vuelve al español.
+En el panel hay también un selector.
+
+## Qué no es
+
+No es un curso ni un simulador de examen. Sirve para practicar parte de lo que entra en CKA,
+CKAD y CKS, pero no lo cubre todo y no es material oficial. No hay retos de almacenamiento,
+scheduling, escalado, observabilidad ni GitOps. En Windows solo funciona dentro de
+WSL2, y en Mac Intel no lo he probado.
+
+## Si algo no va
+
+El check dice que no existe algo que tú estás viendo: casi seguro lo has creado en otro clúster.
+
+```bash
 kubectl config use-context kind-k8slab
 ```
 
-**`command not found: k8slab`.** Activa el entorno en cada terminal nueva: `source .venv/bin/activate`.
+`command not found: k8slab`: falta `source .venv/bin/activate`.
 
-**Docker no responde.** Abre OrbStack y espera a que arranque.
+Docker no responde: en Mac, abre OrbStack; en Ubuntu/WSL, `sudo systemctl start docker`.
 
-**El puerto 5001 está ocupado.** `lsof -nP -iTCP:5001 -sTCP:LISTEN` muestra quién lo usa.
+`bad interpreter` o errores con `\r` en Windows: has clonado el repo desde Windows. Clónalo dentro
+de Ubuntu.
 
-**El clúster va lento o los pods quedan en `Pending` sin que el reto lo explique.** Cierra
-aplicaciones pesadas, sube la memoria en los ajustes de OrbStack y limpia retos antiguos con
-`k8slab reset <id>`.
+Pods en `Pending` sin motivo: te has quedado sin memoria. Limpia retos viejos con
+`k8slab reset <id>` o sube la memoria en OrbStack.
 
-**Quiero un clúster nuevo.** `make down` y después `make up`. El progreso se conserva.
+Para empezar con un clúster nuevo, `make down` y `make up`.
 
 ## Desinstalar
 
 ```bash
-k8slab reset --all     # limpia los recursos de los retos
-make down              # borra el clúster y el registry
-rm -rf ~/.k8slab       # borra tu progreso (opcional)
+k8slab reset --all
+make down
+rm -rf ~/.k8slab   # esto borra tu progreso
 ```
 
-Después puedes borrar la carpeta del proyecto. Las herramientas instaladas con Homebrew se
-quedan; desinstálalas con `brew uninstall` si no las usas para otra cosa.
-
-## Desarrollo
-
-```bash
-make test-units         # panel e insignias, sin clúster
-make test-challenges    # prueba todos los retos (reinicia sus entornos)
-```
-
-## Feedback
-
-Abre un issue indicando el reto, el comando, la salida completa, tu modelo de Mac y la RAM.
-Revisa antes que la salida no incluya datos privados.
+Lo instalado con Homebrew (o en Ubuntu) se queda.
 
 ## Licencia
 
-Gratis **solo para aprendizaje personal**. No es código abierto: no se permite redistribuirlo,
-venderlo ni usarlo en formación o en empresas sin permiso escrito. Ver [LICENSE](LICENSE).
+Gratis para aprender por tu cuenta. No es código abierto: no se puede redistribuir, vender ni
+usar en cursos o empresas sin permiso. Los detalles, en [LICENSE](LICENSE).
 
-Proyecto independiente, sin afiliación con la CNCF, la Linux Foundation ni los proyectos citados.
-Se ofrece sin garantías.
+No tiene relación con la CNCF, la Linux Foundation ni los proyectos que usa.
